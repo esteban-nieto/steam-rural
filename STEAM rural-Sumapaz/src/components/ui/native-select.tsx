@@ -9,12 +9,12 @@ function NativeSelect({ className, ...props }: React.ComponentProps<'select'>) {
       <select
         data-slot="native-select"
         className={cn(
-          'h-10 w-full appearance-none rounded-full border border-input bg-paper pl-4 pr-9 text-sm text-ink outline-none transition-colors focus-visible:border-primary/40 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50',
+          'h-12 w-full appearance-none rounded-[14px] border border-input bg-white pl-4 pr-9 text-base text-ink outline-none transition-colors focus-visible:border-paramo focus-visible:ring-2 focus-visible:ring-paramo/15 disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         {...props}
       />
-      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/50" />
+      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-tierra" />
     </div>
   )
 }

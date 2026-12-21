@@ -129,7 +129,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
       setTimeout(() => URL.revokeObjectURL(url), 2000)
       setMensajeArchivo('Respaldo cifrado generado. Sin esta clave no se podrá abrir.')
     } catch {
-      setMensajeArchivo('Error al generar archivo de respaldo.')
+      setMensajeArchivo('No pudimos crear el archivo de respaldo. Inténtalo otra vez.')
     }
   }
 
@@ -150,7 +150,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
     } catch (err: any) {
       setMensajeArchivo(
         err instanceof SyntaxError
-          ? 'Error: el archivo no es un JSON válido.'
+          ? 'Ese archivo no es un respaldo válido. Elige un archivo .json.'
           : `Error: ${err?.message || 'no se pudo importar el archivo.'}`
       )
     }
@@ -169,14 +169,14 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               <h3 className="font-display font-bold text-ink text-base">
                 Sincronización en el Aula (P2P)
               </h3>
-              <p className="text-[12px] text-ink/50">
+              <p className="text-[12px] text-tierra">
                 Pasa tus cursos, notas y actividades a otro computador sin internet
               </p>
             </div>
           </div>
           <button
             onClick={handleCerrar}
-            className="w-8 h-8 rounded-full bg-paper hover:bg-mist text-ink/60 hover:text-ink flex items-center justify-center font-bold"
+            className="w-8 h-8 rounded-full bg-paper hover:bg-mist text-tierra hover:text-ink flex items-center justify-center font-bold"
           >
             <X className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
           </button>
@@ -188,7 +188,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
             className={`flex-1 py-2.5 text-xs font-bold transition border-b-2 ${
               tab === 'emitir'
                 ? 'border-paramo text-paramo bg-white'
-                : 'border-transparent text-ink/60 hover:text-ink'
+                : 'border-transparent text-tierra hover:text-ink'
             }`}
           >
             <Upload className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> Compartir / Emitir
@@ -198,7 +198,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
             className={`flex-1 py-2.5 text-xs font-bold transition border-b-2 ${
               tab === 'recibir'
                 ? 'border-terracota text-terracota bg-white'
-                : 'border-transparent text-ink/60 hover:text-ink'
+                : 'border-transparent text-tierra hover:text-ink'
             }`}
           >
             <Download className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> Recibir en este equipo
@@ -208,7 +208,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
             className={`flex-1 py-2.5 text-xs font-bold transition border-b-2 ${
               tab === 'archivo'
                 ? 'border-clay text-clay bg-white'
-                : 'border-transparent text-ink/60 hover:text-ink'
+                : 'border-transparent text-tierra hover:text-ink'
             }`}
           >
             <Save className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> Archivo / USB
@@ -218,7 +218,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
         <div className="p-6">
           {tab === 'emitir' && (
             <div className="space-y-4">
-              <p className="text-xs text-ink/70">
+              <p className="text-xs text-tierra">
                 Usa esta opción en el <b>computador que tiene los datos</b> para transferirlos a otra
                 máquina conectada al mismo router o WiFi del aula.
               </p>
@@ -231,7 +231,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   <h4 className="font-display font-bold text-ink text-sm">
                     Preparar emisión de datos
                   </h4>
-                  <p className="text-[12px] text-ink/60">
+                  <p className="text-[12px] text-tierra">
                     Se generará un PIN de seguridad temporal para conectar el otro equipo.
                   </p>
                   <Button
@@ -243,14 +243,14 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   </Button>
                 </div>
               ) : (
-                <div className="bg-emerald-50 border-2 border-emerald-500/30 p-5 rounded-2xl space-y-4 text-center">
-                  <div className="inline-block bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full animate-pulse">
+                <div className="bg-presente-suave border-2 border-presente/30 p-5 rounded-2xl space-y-4 text-center">
+                  <div className="inline-block bg-presente text-white text-[11px] font-bold px-3 py-1 rounded-full animate-pulse">
                     ● Transmitiendo en la red local
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 bg-white p-4 rounded-xl border border-emerald-200">
+                  <div className="grid grid-cols-2 gap-3 bg-white p-4 rounded-xl border border-presente/30">
                     <div>
-                      <span className="block text-[11px] font-bold text-ink/60">
+                      <span className="block text-[11px] font-bold text-tierra">
                         Dirección IP Local
                       </span>
                       <span className="font-mono text-base font-bold text-ink">
@@ -258,7 +258,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[11px] font-bold text-ink/60">
+                      <span className="block text-[11px] font-bold text-tierra">
                         PIN de Seguridad
                       </span>
                       <span className="font-mono text-base font-black text-paramo break-all">
@@ -267,7 +267,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                     </div>
                   </div>
 
-                  <p className="text-xs text-ink/70">
+                  <p className="text-xs text-tierra">
                     En el otro computador, entra a <b>"Recibir"</b>, escribe la IP <b>{localIp}</b> y
                     el código <b>{emitPin}</b>. Los datos viajan cifrados; tras 5 intentos
                     incorrectos la transmisión se detiene.
@@ -284,7 +284,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               )}
 
               {mensajeEmision && (
-                <p className="text-xs text-center text-ink/70 bg-mist p-2 rounded-lg">
+                <p className="text-xs text-center text-tierra bg-mist p-2 rounded-lg">
                   {mensajeEmision}
                 </p>
               )}
@@ -293,13 +293,13 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
 
           {tab === 'recibir' && (
             <form onSubmit={handleRecibirDatos} className="space-y-4">
-              <p className="text-xs text-ink/70">
+              <p className="text-xs text-tierra">
                 Ingresa la <b>Dirección IP</b> y el <b>PIN</b> que muestra el computador que está
                 emitiendo los datos.
               </p>
 
               <div>
-                <label className="block text-[11px] font-bold text-ink/70 mb-1">
+                <label className="block text-[11px] font-bold text-tierra mb-1">
                   Dirección IP del equipo emisor *
                 </label>
                 <Input
@@ -313,7 +313,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-ink/70 mb-1">
+                <label className="block text-[11px] font-bold text-tierra mb-1">
                   Código de 12 caracteres *
                 </label>
                 <Input
@@ -327,13 +327,13 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               </div>
 
               {errorRecepcion && (
-                <div className="bg-red-50 border border-red-200 text-red-600 text-xs p-3 rounded-xl font-medium">
+                <div className="bg-ausente-suave border border-ausente/30 text-ausente text-xs p-3 rounded-xl font-medium">
                   {errorRecepcion}
                 </div>
               )}
 
               {exitoRecepcion && (
-                <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs p-3 rounded-xl font-bold">
+                <div className="bg-presente-suave border border-presente/30 text-presente text-xs p-3 rounded-xl font-bold">
                   {exitoRecepcion}
                 </div>
               )}
@@ -352,13 +352,13 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
 
           {tab === 'archivo' && (
             <div className="space-y-4">
-              <p className="text-xs text-ink/70">
+              <p className="text-xs text-tierra">
                 Ideal si no estás conectado a ninguna red WiFi. Puedes guardar un archivo en tu
                 memoria USB para pasarlo manualmente a cualquier computador.
               </p>
 
               <div>
-                <label className="block text-[11px] font-bold text-ink/70 mb-1">
+                <label className="block text-[11px] font-bold text-tierra mb-1">
                   Clave del respaldo *
                 </label>
                 <Input
@@ -369,7 +369,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   autoComplete="off"
                   className="w-full"
 />
-                <p className="text-[11px] text-ink/50 mt-1">
+                <p className="text-[11px] text-tierra mt-1">
                   El archivo se guarda cifrado. Si olvidas la clave, no se puede recuperar.
                 </p>
               </div>
@@ -379,7 +379,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   <div>
                     <span className="text-2xl block mb-1"><Save className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                     <h5 className="font-display font-bold text-xs text-ink">Exportar a archivo</h5>
-                    <p className="text-[11px] text-ink/50 mt-1">
+                    <p className="text-[11px] text-tierra mt-1">
                       Crea un archivo .json con tus estudiantes, notas y actividades.
                     </p>
                   </div>
@@ -397,11 +397,11 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   <div>
                     <span className="text-2xl block mb-1"><FolderOpen className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                     <h5 className="font-display font-bold text-xs text-ink">Importar de archivo</h5>
-                    <p className="text-[11px] text-ink/50 mt-1">
+                    <p className="text-[11px] text-tierra mt-1">
                       Carga un archivo .json desde tu memoria USB o disco.
                     </p>
                   </div>
-                  <label className="cursor-pointer bg-clay text-white font-bold hover:bg-[#8B4513] text-xs py-2 px-3 rounded-full transition shadow-sm block">
+                  <label className="cursor-pointer bg-clay text-white font-bold hover:bg-cobre text-xs py-2 px-3 rounded-full transition shadow-sm block">
                     Seleccionar Archivo
                     <input
                       type="file"
@@ -426,7 +426,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
           )}
         </div>
 
-        <div className="bg-paper p-4 border-t border-border flex items-center justify-between text-[11px] text-ink/50">
+        <div className="bg-paper p-4 border-t border-border flex items-center justify-between text-[11px] text-tierra">
           <span>Modo {isDesktop ? 'Escritorio (Nativo)' : 'Web (Simulador)'}</span>
           <Button
             variant="link"

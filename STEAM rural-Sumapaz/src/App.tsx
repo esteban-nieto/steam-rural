@@ -100,7 +100,7 @@ export default function App() {
                 <h1 className="font-display font-extrabold text-[38px] sm:text-[52px] text-ink leading-[1.05] mb-3 text-balance">
                   Aprender con las manos y el corazón
                 </h1>
-                <p className="text-[15px] sm:text-[17px] text-ink/70">
+                <p className="text-[15px] sm:text-[17px] text-tierra">
                   Ciencia, tecnología y arte para las escuelas rurales del Sumapaz
                 </p>
               </div>

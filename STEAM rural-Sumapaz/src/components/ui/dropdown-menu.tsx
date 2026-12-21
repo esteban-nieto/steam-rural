@@ -35,7 +35,7 @@ function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof 
   return (
     <DropdownMenuPrimitive.Label
       data-slot="dropdown-menu-label"
-      className={cn('px-3 py-1.5 text-[12px] font-semibold text-ink/50', className)}
+      className={cn('px-3 py-1.5 text-[12px] font-semibold text-tierra', className)}
       {...props}
     />
   )

@@ -41,7 +41,7 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
       <Card className="overflow-hidden paper-texture">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
           <Badge variant="accent">Paso {paso + 1} de {PASOS_EJEMPLO.length}</Badge>
-          <span className="text-[13px] font-semibold text-ink/60">{progreso}%</span>
+          <span className="text-[13px] font-semibold text-tierra">{progreso}%</span>
         </div>
         <div className="px-5">
           <Progress value={progreso} className="h-2" aria-label="Progreso del origami" />
@@ -60,7 +60,7 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
             />
             <div className="hidden absolute inset-0 items-center justify-center flex-col gap-2">
               <FileText className="size-10 text-ink/30" aria-hidden="true" />
-              <span className="text-[13px] font-semibold text-ink/40">Imagen no disponible</span>
+              <span className="text-[13px] font-semibold text-tierra">Imagen no disponible</span>
             </div>
           </div>
 
@@ -94,7 +94,7 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
         </Card>
       )}
 
-      <p className="text-center text-[12px] text-ink/45 mt-4">Tip del profe: marca cada paso solo cuando tu doblez quede bien definido.</p>
+      <p className="text-center text-[12px] text-tierra mt-4">Tip del profe: marca cada paso solo cuando tu doblez quede bien definido.</p>
     </Layout>
   )
 }

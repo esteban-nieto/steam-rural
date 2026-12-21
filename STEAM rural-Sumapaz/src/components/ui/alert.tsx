@@ -7,7 +7,7 @@ const alertVariants = cva('w-full rounded-2xl border px-4 py-3 text-[13px] [&>sv
   variants: {
     variant: {
       default: 'border-border bg-mist text-ink',
-      destructive: 'border-red-100 bg-red-50 text-red-700',
+      destructive: 'border-ausente/15 bg-ausente-suave text-ausente',
       success: 'border-moss/20 bg-mist text-paramo',
     },
   },

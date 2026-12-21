@@ -21,7 +21,7 @@ export function TarjetaRol({ titulo, descripcion, icono, tono, inclinacion, onCl
     <button
       onClick={onClick}
       className={cn(
-        'tape group bg-white rounded-paper border-2 border-[#E8E0D0] px-6 pt-9 pb-7 text-center shadow-paper transition duration-300 hover:rotate-0 hover:shadow-lift motion-reduce:rotate-0 outline-none focus-visible:ring-2 focus-visible:ring-terracota focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
+        'tape group bg-white rounded-paper border-2 border-border px-6 pt-9 pb-7 text-center shadow-paper transition duration-300 hover:rotate-0 hover:shadow-lift motion-reduce:rotate-0 outline-none focus-visible:ring-2 focus-visible:ring-terracota focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
         tonos[tono].borde,
         inclinacion
       )}
@@ -30,7 +30,7 @@ export function TarjetaRol({ titulo, descripcion, icono, tono, inclinacion, onCl
         {icono}
       </div>
       <h2 className="font-display font-bold text-[23px] text-ink mb-1">{titulo}</h2>
-      <p className="text-[14px] text-ink/60 text-balance">{descripcion}</p>
+      <p className="text-[14px] text-tierra text-balance">{descripcion}</p>
     </button>
   )
 }

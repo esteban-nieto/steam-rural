@@ -3,46 +3,29 @@
 @import "shadcn/tailwind.css";
 @source "../index.html";
 @source "./**/*.{ts,tsx}";
-@config "../tailwind.config.js";
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --paper: #FDF8F0;
-  --paper-deep: #F5EDE0;
-  --ink: #1A2E1A;
-  --paramo: #2D5016;
-  --moss: #6B8F71;
-  --frailejon: #A8C686;
-  --terracota: #C47A3C;
-  --terracota-light: #E8A87C;
-  --slate-profesor: #4A5C6A;
-  --mist: #E8F0E8;
-  --border: #E8E0D0;
-  --shadow-paper: 0 4px 20px rgba(45,80,22,0.08), 0 1px 3px rgba(45,80,22,0.12);
-  --shadow-lift: 0 12px 32px rgba(45,80,22,0.14), 0 4px 12px rgba(45,80,22,0.10);
-}
-
 @layer base {
-  * { font-family: 'Inter', system-ui, sans-serif; }
+  * { font-family: var(--font-body); }
   * :focus-visible {
-    outline: 2px solid var(--terracota);
+    outline: 2px solid var(--cobre);
     outline-offset: 2px;
   }
 
   h1, h2, h3, .display {
-    font-family: 'Baloo 2', cursive;
-    color: var(--ink);
+    font-family: var(--font-display);
+    color: var(--paramo);
   }
 
   body {
     margin: 0;
     background: var(--paper);
-    color: var(--ink);
+    color: var(--paramo);
     -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(at 20% 30%, rgba(107,143,113,0.06) 0px, transparent 50%),
-      radial-gradient(at 80% 80%, rgba(196,122,60,0.05) 0px, transparent 50%);
+      radial-gradient(at 20% 30%, rgba(45,80,22,0.05) 0px, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(168,90,31,0.04) 0px, transparent 50%);
   }
 }
 
@@ -85,26 +68,80 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* Tokens de shadcn/ui con la paleta de la app */
+/* Paleta de marca STEAM Rural: 60 % neutros, 30 % verde, 10 % cobre */
 :root {
-  --radius: 0.5rem;
-  --background: #FDF8F0;
-  --foreground: #1A2E1A;
+  --paramo: #2D5016;
+  --paramo-medio: #3B6420;
+  --cobre: #A85A1F;
+  --cobre-oscuro: #8E4A17;
+  --hoja: #C47A3C;
+  --quebrada: #2F6690;
+  --frailejon: #E9C46A;
+  --paper: #FDF8F0;
+  --paper-deep: #F3EBDD;
+  --tierra: #655E50;
+  --border: #E8DFCF;
+
+  --radius: 0.875rem;
+  --background: var(--paper);
+  --foreground: var(--paramo);
   --card: #FFFFFF;
-  --card-foreground: #1A2E1A;
+  --card-foreground: var(--paramo);
   --popover: #FFFFFF;
-  --popover-foreground: #1A2E1A;
-  --primary: #2D5016;
+  --popover-foreground: var(--paramo);
+  --primary: var(--cobre);
   --primary-foreground: #FFFFFF;
-  --secondary: #6B8F71;
+  --secondary: var(--quebrada);
   --secondary-foreground: #FFFFFF;
-  --muted: #F5EDE0;
-  --muted-foreground: #4A5C6A;
-  --accent: #C47A3C;
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--tierra);
+  --accent: var(--cobre);
   --accent-foreground: #FFFFFF;
-  --destructive: #B3261E;
-  --input: #E8E0D0;
-  --ring: #C47A3C;
+  --destructive: #B42318;
+  --input: var(--border);
+  --ring: var(--cobre);
+}
+
+@theme {
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+
+  --color-paper: #FDF8F0;
+  --color-paper-deep: #F3EBDD;
+  --color-surface: #FDF8F0;
+  --color-ink: #2D5016;
+  --color-paramo: #2D5016;
+  --color-cobre: #A85A1F;
+  --color-quebrada: #2F6690;
+  --color-quebrada-suave: #E4EEF6;
+  --color-frailejon: #E9C46A;
+  --color-tierra: #655E50;
+  --color-hoja: #C47A3C;
+  /* Nombres heredados: se conservan para no tocar cada vista, ya con valores de marca */
+  --color-moss: #2F6690;
+  --color-terracota: #A85A1F;
+  --color-clay: #8E4A17;
+  --color-terracota-light: #E8A87C;
+  --color-slateProfesor: #2D5016;
+  --color-mist: #EEF2E6;
+
+  /* Asistencia: cada estado lleva su palabra y su color */
+  --color-presente: #2F7D32;
+  --color-presente-suave: #E6EFE6;
+  --color-ausente: #B42318;
+  --color-ausente-suave: #F6E5E3;
+  --color-tarde: #B45309;
+  --color-tarde-suave: #F6EAE1;
+  --color-contento: #6B4A00;
+  --color-contento-suave: #FBF1D6;
+
+  --shadow-paper: 0 4px 20px rgba(45, 80, 22, 0.07), 0 1px 3px rgba(45, 80, 22, 0.1);
+  --shadow-lift: 0 12px 32px rgba(45, 80, 22, 0.12), 0 4px 12px rgba(45, 80, 22, 0.08);
+  --shadow-paper-strong: 0 8px 32px rgba(45, 80, 22, 0.11), 0 2px 8px rgba(45, 80, 22, 0.09);
+
+  --radius-paper: 18px;
+  --radius-paper-lg: 24px;
 }
 
 @theme inline {

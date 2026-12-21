@@ -50,7 +50,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             aria-label="Cerrar"
-            className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full text-ink/50 transition-colors hover:bg-mist hover:text-ink focus-visible:ring-2 focus-visible:ring-ring outline-none"
+            className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full text-tierra transition-colors hover:bg-mist hover:text-ink focus-visible:ring-2 focus-visible:ring-ring outline-none"
           >
             <X className="size-4" />
           </DialogPrimitive.Close>

@@ -10,7 +10,7 @@ const meta = preview.meta({
   args: {
     title: 'Actividades',
     onBack: fn(),
-    children: <p className="text-ink/60">Contenido de la pantalla</p>,
+    children: <p className="text-tierra">Contenido de la pantalla</p>,
   },
 })
 

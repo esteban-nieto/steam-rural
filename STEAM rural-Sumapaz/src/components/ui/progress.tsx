@@ -7,13 +7,13 @@ function Progress({ className, value, ...props }: React.ComponentProps<typeof Pr
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
-      className={cn('relative h-1.5 w-full overflow-hidden rounded-full bg-mist', className)}
+      className={cn('relative h-2.5 w-full overflow-hidden rounded-full bg-paper-deep', className)}
       value={value}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className="h-full w-full flex-1 rounded-full bg-primary transition-transform"
+        className="h-full w-full flex-1 rounded-full bg-quebrada transition-transform"
         style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
       />
     </ProgressPrimitive.Root>

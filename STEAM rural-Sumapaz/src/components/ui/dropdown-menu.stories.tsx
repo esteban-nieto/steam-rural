@@ -24,7 +24,7 @@ export const OpcionesDelCurso = meta.story({
         <Button variant="outline">
           <Settings aria-hidden="true" />
           Opciones del Curso
-          <ChevronDown className="text-ink/40" aria-hidden="true" />
+          <ChevronDown className="text-tierra" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">

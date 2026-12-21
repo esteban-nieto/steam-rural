@@ -41,11 +41,11 @@ export function Card({ title, description, image, onClick, badge, meta, progress
       </div>
       <div className="p-4 sm:p-5">
         <h3 className="font-display font-bold text-ink text-[18px] leading-tight">{title}</h3>
-        {description && <p className="text-[13px] leading-relaxed text-ink/60 mt-1">{description}</p>}
+        {description && <p className="text-[13px] leading-relaxed text-tierra mt-1">{description}</p>}
         {typeof progress === 'number' && (
           <div className="mt-3">
             <Progress value={progress} aria-label={`Progreso de ${title}`} />
-            <span className="text-[12px] font-semibold text-ink/55 mt-1.5 inline-block">{progress}% completado</span>
+            <span className="text-[12px] font-semibold text-tierra mt-1.5 inline-block">{progress}% completado</span>
           </div>
         )}
         {meta && !progress && <p className="text-[12px] font-semibold text-moss mt-2.5">{meta}</p>}

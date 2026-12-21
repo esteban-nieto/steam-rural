@@ -115,7 +115,7 @@ export function HistoriaPueblo({ onBack }: { onBack: () => void }) {
             </Button>
           </div>
 
-          {!canPlay && <p className="text-center text-[12px] text-ink/45 mt-2">El video se está descargando para reproducirse sin cortes offline.</p>}
+          {!canPlay && <p className="text-center text-[12px] text-tierra mt-2">El video se está descargando para reproducirse sin cortes offline.</p>}
         </div>
       </Card>
     </Layout>

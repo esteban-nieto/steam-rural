@@ -128,7 +128,7 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
           <Badge variant="accent">
             Paso {cp.id} de {total}
           </Badge>
-          <span className="text-[12px] font-medium text-ink/60 tabular-nums">
+          <span className="text-[12px] font-medium text-tierra tabular-nums">
             {formatTime(cp.start)} a {formatTime(cp.end)}
           </span>
         </div>
@@ -199,13 +199,13 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
         <Card className="p-6 mt-4 text-center paper-texture">
           <PartyPopper className="size-8 text-terracota mx-auto mb-2" aria-hidden="true" />
           <h3 className="font-display font-bold text-[18px] text-ink">¡Molino y casa terminados!</h3>
-          <p className="text-[13px] text-ink/60 mt-2">Así debe quedar tu proyecto:</p>
+          <p className="text-[13px] text-tierra mt-2">Así debe quedar tu proyecto:</p>
           <img src={`${import.meta.env.BASE_URL}videos/Portada.png`} alt="Molino y casa terminados - referencia final" className="w-full max-w-sm mx-auto mt-4 rounded-2xl border border-border object-contain" />
           <RegistroFinalActividad actividadId="molino-casa" totalPasos={total} />
         </Card>
       )}
 
-      <p className="text-center text-[12px] text-ink/45 mt-4">Video se pausa automáticamente al final del paso. Usa Reproducir para verlo de nuevo.</p>
+      <p className="text-center text-[12px] text-tierra mt-4">Video se pausa automáticamente al final del paso. Usa Reproducir para verlo de nuevo.</p>
     </Layout>
   )
 }

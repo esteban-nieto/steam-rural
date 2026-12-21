@@ -296,7 +296,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     setNombreNuevaAct('')
     setPortadaNuevaAct(null)
     cambiarCantidadPasos(3)
-    setMensaje('Nueva actividad creada correctamente')
+    setMensaje('¡Listo! Creamos la actividad.')
     setTimeout(() => setMensaje(''), 2500)
   }
 
@@ -402,7 +402,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     setNombreActVideo('')
     setVideoFileUrl(null)
     setPortadaActVideo(null)
-    setMensaje('Actividad de video por pasos creada correctamente')
+    setMensaje('¡Listo! Creamos la actividad de video por pasos.')
     setTimeout(() => setMensaje(''), 2500)
   }
 
@@ -542,7 +542,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     const todos = Object.values(criteriosMap || {}).filter((v) => v != null) as number[]
     const promGeneral = todos.length ? (todos.reduce((a, b) => a + Number(b), 0) / todos.length).toFixed(1) : '—'
     const isPost = tipoLabel === 'POST'
-    const accent = isPost ? '#2D5016' : '#C47A3C'
+    const accent = isPost ? '#2D5016' : '#A85A1F'
     const fechaTxt = fechaDoc
       ? new Date(`${fechaDoc}T12:00:00`).toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
       : fechaDoc
@@ -686,7 +686,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Rúbricas STEAM Grupo ${curso} — PRE y POST (${totalRubricasEncontradas} evaluaciones)</title>
 <style>
-  :root { --ink:#1A2E1A; --paper:#FDF8F0; --line:#E4D9C8; }
+  :root { --ink:#2D5016; --paper:#FDF8F0; --line:#E4D9C8; }
   * { box-sizing:border-box; }
   body { margin:0; background:#EFE6D6; color:var(--ink); font-family:Calibri,"Segoe UI",Inter,sans-serif; padding:16px 0; }
   .page { max-width:980px; margin:24px auto; background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 10px 28px rgba(26,46,26,.08); }
@@ -728,7 +728,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <body>
   <div class="banner-grupo">
     <div>
-      <h2 style="margin:0 0 4px; font-size:20px; color:#1A2E1A;">Compilado de Rúbricas STEAM — Grupo ${curso}</h2>
+      <h2 style="margin:0 0 4px; font-size:20px; color:#2D5016;">Compilado de Rúbricas STEAM — Grupo ${curso}</h2>
       <p style="margin:0; font-size:13px; color:#666;">Incluye evaluaciones PRE y POST evaluadas (${totalRubricasEncontradas} rúbricas en total)</p>
     </div>
     <button onclick="window.print()" style="background:#2D5016; color:#fff; border:none; padding:10px 18px; border-radius:999px; font-weight:bold; cursor:pointer; font-size:13px;">Imprimir / Guardar como PDF</button>
@@ -772,7 +772,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Rúbrica STEAM Molino — ${tipoLabel} — ${estNombre}</title>
 <style>
-  :root { --ink:#1A2E1A; --paper:#FDF8F0; --line:#E4D9C8; }
+  :root { --ink:#2D5016; --paper:#FDF8F0; --line:#E4D9C8; }
   * { box-sizing:border-box; }
   body { margin:0; background:#EFE6D6; color:var(--ink); font-family:Calibri,"Segoe UI",Inter,sans-serif; }
   .page { max-width:980px; margin:24px auto; background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 10px 28px rgba(26,46,26,.08); }
@@ -931,7 +931,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
           </Badge>
           {curso && (
             <>
-              <span className="text-[12px] text-ink/50">en</span>
+              <span className="text-[12px] text-tierra">en</span>
               <span className="font-display font-bold text-ink">{curso}</span>
             </>
           )}
@@ -942,7 +942,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
             <Button variant="outline" type="button">
               <Settings aria-hidden="true" />
               Opciones del Curso
-              <ChevronDown className="text-ink/40" aria-hidden="true" />
+              <ChevronDown className="text-tierra" aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
@@ -954,21 +954,21 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
               </IconoMenu>
               <div>
                 <span className="block leading-tight font-semibold">Llamar a Lista</span>
-                <span className="text-[12px] text-ink/55">Asistencias y exportar a Excel</span>
+                <span className="text-[12px] text-tierra">Asistencias y exportar a Excel</span>
               </div>
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => descargarTodasLasRubricasGrupo()}
               disabled={descargandoGrupo || estudiantes.length === 0}
             >
-              <IconoMenu className="bg-sky-50 text-sky-800">
+              <IconoMenu className="bg-quebrada-suave text-quebrada">
                 <Download aria-hidden="true" />
               </IconoMenu>
               <div>
                 <span className="block leading-tight font-semibold">
                   {descargandoGrupo ? 'Generando...' : 'Descargar Rúbricas'}
                 </span>
-                <span className="text-[12px] text-ink/55">Compilado PRE y POST</span>
+                <span className="text-[12px] text-tierra">Compilado PRE y POST</span>
               </div>
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -977,21 +977,21 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                 setModalActividadOpen(true)
               }}
             >
-              <IconoMenu className="bg-amber-50 text-amber-800">
+              <IconoMenu className="bg-tarde-suave text-tarde">
                 <FilePlus aria-hidden="true" />
               </IconoMenu>
               <div>
                 <span className="block leading-tight font-semibold">Crear Actividad</span>
-                <span className="text-[12px] text-ink/55">Por pasos o video segmentado</span>
+                <span className="text-[12px] text-tierra">Por pasos o video segmentado</span>
               </div>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setModalP2pOpen(true)}>
-              <IconoMenu className="bg-orange-50 text-terracota">
+              <IconoMenu className="bg-tarde-suave text-terracota">
                 <Wifi aria-hidden="true" />
               </IconoMenu>
               <div>
                 <span className="block leading-tight font-semibold">Sincronizar Sala</span>
-                <span className="text-[12px] text-ink/55">Enviar/recibir datos P2P o USB</span>
+                <span className="text-[12px] text-tierra">Enviar/recibir datos P2P o USB</span>
               </div>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -1006,7 +1006,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
               onClick={() => setCurso(c)}
               aria-pressed={curso === c}
               aria-label={`Curso ${c}`}
-              className={curso === c ? 'bg-slateProfesor hover:bg-slateProfesor/90' : 'text-ink/70'}
+              className={curso === c ? 'bg-slateProfesor hover:bg-slateProfesor/90' : 'text-tierra'}
             >
               {c}
             </Button>
@@ -1017,7 +1017,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   e.stopPropagation()
                   eliminarCurso(c)
                 }}
-                className="-ml-2.5 -mt-6 z-10 size-5 rounded-full bg-white border border-border text-ink/50 hover:bg-red-600 hover:border-red-600 hover:text-white flex items-center justify-center shadow-sm transition [&_svg]:size-3"
+                className="-ml-2.5 -mt-6 z-10 size-5 rounded-full bg-white border border-border text-tierra hover:bg-ausente hover:border-ausente hover:text-white flex items-center justify-center shadow-sm transition [&_svg]:size-3"
                 title={`Eliminar curso ${c}`}
                 aria-label={`Eliminar curso ${c}`}
               >
@@ -1032,7 +1032,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
             onChange={(e) => setNuevoCurso(e.target.value)}
             placeholder="Nuevo curso"
             aria-label="Nombre del nuevo curso"
-            className="bg-transparent px-3 text-[13px] w-28 outline-none placeholder:text-ink/40"
+            className="bg-transparent px-3 text-[13px] w-28 outline-none placeholder:text-tierra/75"
           />
           <Button size="sm" variant="secondary" onClick={crearCurso}>
             + Curso
@@ -1056,12 +1056,12 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
           <button key={e.id} onClick={() => abrirEstudiante(e)} className="group w-full text-left bg-card rounded-2xl border border-border p-4 flex items-center gap-4 hover:shadow-paper hover:border-moss/40 transition outline-none focus-visible:ring-2 focus-visible:ring-terracota text-ink" aria-label={`Ver detalle de ${e.nombre}`}>
             <div className="w-10 h-10 rounded-full bg-mist border border-moss/20 flex items-center justify-center font-display font-bold text-paramo">{e.nombre.charAt(0).toUpperCase()}</div>
             <div className="flex-1"><p className="font-semibold text-[14px] leading-none">{e.nombre}</p><p className="text-[12px] font-semibold text-moss mt-1">{e.curso}</p></div>
-            <span className="text-[12px] font-semibold text-ink/40 group-hover:text-paramo">Registrar →</span>
+            <span className="text-[12px] font-semibold text-tierra group-hover:text-paramo">Registrar →</span>
           </button>
         ))}
         {estudiantes.length === 0 && (
           <div className="bg-white rounded-paper border border-dashed border-border p-10 text-center">
-            <p className="text-2xl mb-2"><ClipboardList className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></p><p className="font-display font-bold text-ink">{curso ? `Sin estudiantes en ${curso}` : 'Aún no tienes cursos'}</p><p className="text-[13px] text-ink/50">{curso ? 'Agrega el primer nombre arriba.' : 'Escribe el nombre del curso y pulsa «+ Curso».'}</p>
+            <p className="text-2xl mb-2"><ClipboardList className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></p><p className="font-display font-bold text-ink">{curso ? `Sin estudiantes en ${curso}` : 'Aún no tienes cursos'}</p><p className="text-[13px] text-tierra">{curso ? 'Agrega el primer nombre arriba.' : 'Escribe el nombre del curso y pulsa «+ Curso».'}</p>
           </div>
         )}
       </div>
@@ -1109,7 +1109,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         <span className="font-display font-bold text-ink text-[15px] leading-tight">
                           {a.label}
                         </span>
-                        <span className="text-[11px] text-ink/60">
+                        <span className="text-[11px] text-tierra">
                           {a.pasos} pasos · {a.id === 'molino-casa' ? 'Video + Rúbrica' : a.esDinamica ? 'Personalizada' : 'Papel'}
                         </span>
                       </button>
@@ -1120,7 +1120,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                             e.stopPropagation()
                             eliminarActividad(a.id)
                           }}
-                          className="absolute top-2 right-2 text-ink/30 hover:text-red-500 font-bold p-1 text-[13px]"
+                          className="absolute top-2 right-2 text-ink/30 hover:text-ausente font-bold p-1 text-[13px]"
                           title="Eliminar actividad"
                         >
                           <X className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
@@ -1139,7 +1139,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     <option key={n} value={n}>{n} / {totalPasos} {n === totalPasos ? '— Completado' : ''}</option>
                   ))}
                 </NativeSelect>
-                <p className="text-[11px] text-ink/50 mt-2">{pasoHasta}/{totalPasos} pasos</p>
+                <p className="text-[11px] text-tierra mt-2">{pasoHasta}/{totalPasos} pasos</p>
                 {actividad === 'molino-casa' && (
                   <div className="grid grid-cols-2 gap-2 mt-4">
                     <Button
@@ -1211,7 +1211,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                                   <span key={it.id} className="inline-flex items-center gap-1.5 text-[11px] font-medium bg-paper border border-border px-2.5 py-1 rounded-full">
                                     <span className="font-bold bg-ink text-white px-1.5 py-0.5 rounded-full text-[11px]">{it.actividad_id === 'molino-casa-post' ? 'Molino POST' : it.actividad_id === 'molino-casa' ? 'Molino PRE' : 'Origami'}</span>
                                     <span>{EMOJI_MAP[it.emocion_inicio] || '—'}</span>→<span>{EMOJI_MAP[it.emocion_fin] || '—'}</span>
-                                    <span className="text-ink/60">{hechos}/{totalIt}</span>
+                                    <span className="text-tierra">{hechos}/{totalIt}</span>
                                   </span>
                                 )
                               })}
@@ -1236,7 +1236,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
           <DialogContent showCloseButton={false} aria-describedby={undefined} className="p-0 gap-0 bg-paper rounded-paper w-[min(560px,95vw)] max-h-[85vh] overflow-auto paper-texture flex flex-col max-w-none">
             <DialogTitle className="sr-only">Detalle del día</DialogTitle>
             <div className="sticky top-0 bg-white border-b border-border p-4 flex items-center justify-between">
-              <div><p className="font-display font-bold text-ink capitalize">{diaDetalle.fecha}</p><p className="text-[11px] text-ink/50">{diaDetalle.items.length} registro(s) del día</p></div>
+              <div><p className="font-display font-bold text-ink capitalize">{diaDetalle.fecha}</p><p className="text-[11px] text-tierra">{diaDetalle.items.length} registro(s) del día</p></div>
               <Button variant="outline" onClick={() => setDiaDetalle(null)} aria-label="Volver">← Volver</Button>
             </div>
             <div className="p-4 space-y-3 overflow-auto">
@@ -1248,12 +1248,12 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   <div key={it.id} className="bg-white rounded-xl border border-border p-3">
                     <p className="text-[11px] font-bold text-white bg-ink px-2 py-1 rounded-full inline-block">{label}</p>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-[11px] font-bold text-ink/50">Inicio</span><span className="text-xl">{EMOJI_MAP[it.emocion_inicio] || '—'}</span>
+                      <span className="text-[11px] font-bold text-tierra">Inicio</span><span className="text-xl">{EMOJI_MAP[it.emocion_inicio] || '—'}</span>
                       <span className="text-ink/20">→</span>
-                      <span className="text-[11px] font-bold text-ink/50">Fin</span><span className="text-xl">{EMOJI_MAP[it.emocion_fin] || '—'}</span>
+                      <span className="text-[11px] font-bold text-tierra">Fin</span><span className="text-xl">{EMOJI_MAP[it.emocion_fin] || '—'}</span>
                       <span className="ml-auto text-[11px] font-bold bg-paper border border-border px-2 py-1 rounded-full">{hechos}/{totalIt} pasos</span>
                     </div>
-                    <p className="text-[11px] text-ink/50 mt-2">{hechos === totalIt ? 'Completado' : hechos === 0 ? 'Sin avance' : `Avance ${hechos}/${totalIt}`}</p>
+                    <p className="text-[11px] text-tierra mt-2">{hechos === totalIt ? 'Completado' : hechos === 0 ? 'Sin avance' : `Avance ${hechos}/${totalIt}`}</p>
                   </div>
                 )
               })}
@@ -1272,7 +1272,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       <div className="p-3 rounded-xl border border-terracota/30 bg-terracota/5 flex flex-col justify-between">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[11px] font-bold bg-terracota text-white px-2 py-0.5 rounded-full">PRE</span>
-                          <span className="text-[11px] font-bold text-ink/70">
+                          <span className="text-[11px] font-bold text-tierra">
                             {evalPre ? `${Object.keys(evalPre.criterios || {}).length}/15 ítems` : 'No registrada'}
                           </span>
                         </div>
@@ -1302,7 +1302,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       <div className="p-3 rounded-xl border border-paramo/30 bg-paramo/5 flex flex-col justify-between">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[11px] font-bold bg-paramo text-white px-2 py-0.5 rounded-full">POST</span>
-                          <span className="text-[11px] font-bold text-ink/70">
+                          <span className="text-[11px] font-bold text-tierra">
                             {evalPost ? `${Object.keys(evalPost.criterios || {}).length}/15 ítems` : 'No registrada'}
                           </span>
                         </div>
@@ -1349,7 +1349,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     {diaRubrica.actividad_id === 'molino-casa-post' ? 'POST' : 'PRE'}
                   </span>
                 </p>
-                <p className="text-[11px] text-ink/50">
+                <p className="text-[11px] text-tierra">
                   {new Date(diaRubrica.fecha || diaRubrica.created_at).toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric'})} · {Object.keys(diaRubrica.criterios||{}).length}/15 ítems evaluados
                 </p>
               </div>
@@ -1406,7 +1406,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                           {area.items.map((it) => (
                             <tr key={it.key} className="border-b border-border/50">
                               <td className="p-2 font-semibold text-ink whitespace-nowrap text-[11px]">{it.dim}</td>
-                              <td className="p-2 text-ink/80 leading-relaxed text-[11px]">{it.ind}</td>
+                              <td className="p-2 text-ink leading-relaxed text-[11px]">{it.ind}</td>
                               {[1,2,3,4].map((n) => (
                                 <td key={n} className="p-2 text-center">
                                   <span className={`inline-flex w-6 h-6 items-center justify-center rounded-full text-[11px] font-bold ${diaRubrica.criterios?.[it.key]===n ? (diaRubrica.actividad_id === 'molino-casa-post' ? 'bg-paramo text-white' : 'bg-terracota text-white') : 'bg-paper border border-border text-ink/30'}`}>{diaRubrica.criterios?.[it.key]===n ? '●' : '○'}</span>
@@ -1414,7 +1414,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                               ))}
                             </tr>
                           ))}
-                          {obs && <tr><td colSpan={6} className="p-2 bg-amber-50/50 text-[11px] leading-relaxed text-ink/70"><span className="font-bold">Obs {areaKey}:</span> {obs}</td></tr>}
+                          {obs && <tr><td colSpan={6} className="p-2 bg-tarde-suave/50 text-[11px] leading-relaxed text-tierra"><span className="font-bold">Obs {areaKey}:</span> {obs}</td></tr>}
                         </React.Fragment>
                       )
                     })}
@@ -1436,7 +1436,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   <p className="font-display font-bold text-ink">
                     Rúbrica STEAM — Molino
                   </p>
-                  <p className="text-[11px] text-ink/50">1 En inicio · 2 En desarrollo · 3 Competente · 4 Destacado</p>
+                  <p className="text-[11px] text-tierra">1 En inicio · 2 En desarrollo · 3 Competente · 4 Destacado</p>
                 </div>
                 <div className="flex bg-paper border border-border p-1 rounded-full gap-1 ml-auto sm:ml-0">
                   <button
@@ -1445,7 +1445,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     className={`px-3.5 py-1 rounded-full text-[12px] font-bold transition ${
                       tipoRubrica === 'pre'
                         ? 'bg-terracota text-white shadow-sm'
-                        : 'text-ink/60 hover:text-ink'
+                        : 'text-tierra hover:text-ink'
                     }`}
                   >
                     PRE
@@ -1456,7 +1456,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     className={`px-3.5 py-1 rounded-full text-[12px] font-bold transition ${
                       tipoRubrica === 'post'
                         ? 'bg-paramo text-white shadow-sm'
-                        : 'text-ink/60 hover:text-ink'
+                        : 'text-tierra hover:text-ink'
                     }`}
                   >
                     POST
@@ -1464,7 +1464,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                 </div>
               </div>
               <div className="flex gap-2 ml-auto">
-                <Button
+                <Button variant="outline"
                   type="button"
                   onClick={() => {
                     exportarRubricaCSV(
@@ -1503,11 +1503,11 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       return (
                         <React.Fragment key={area.area}>
                           <tr className="bg-mist/50"><td colSpan={6} className="p-2 font-bold text-ink text-[13px]">{area.area}</td><td className="p-2 text-center font-bold text-ink">{prom}</td></tr>
-                          <tr><td colSpan={7} className="p-1 text-[11px] text-ink/60 bg-paper/50">{area.desc}</td></tr>
+                          <tr><td colSpan={7} className="p-1 text-[11px] text-tierra bg-paper/50">{area.desc}</td></tr>
                           {area.items.map((it) => (
                             <tr key={it.key} className="border-b border-border/50 hover:bg-white">
                               <td className="p-2 font-semibold text-ink whitespace-nowrap">{it.dim}</td>
-                              <td className="p-2 text-ink/80 leading-relaxed">{it.ind}</td>
+                              <td className="p-2 text-ink leading-relaxed">{it.ind}</td>
                               {[1,2,3,4].map((n) => (
                                 <td key={n} className="p-2 text-center">
                                   <input
@@ -1524,7 +1524,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                             </tr>
                           ))}
                           <tr><td colSpan={7} className="p-2 bg-white">
-                            <label className="text-[11px] font-bold text-ink/60">Observación {areaKey}</label>
+                            <label className="text-[11px] font-bold text-tierra">Observación {areaKey}</label>
                             <Textarea
                               value={observaciones[areaKey] || ''}
                               onChange={(e)=> actualizarObservacion(areaKey, e.target.value)}
@@ -1539,18 +1539,18 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </tbody>
                 </table>
               </div>
-              <p className="text-[11px] text-ink/50 mt-3">Promedio general molino ({tipoRubrica.toUpperCase()}): {(() => { const v = Object.values(criterios) as number[]; return v.length ? (v.reduce((a,b)=>a+b,0)/v.length).toFixed(1) : '—' })()} / 4</p>
+              <p className="text-[11px] text-tierra mt-3">Promedio general molino ({tipoRubrica.toUpperCase()}): {(() => { const v = Object.values(criterios) as number[]; return v.length ? (v.reduce((a,b)=>a+b,0)/v.length).toFixed(1) : '—' })()} / 4</p>
             </div>
             <div className="sticky bottom-0 bg-white border-t border-border p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="text-[12px] text-ink/60 font-medium">
+                <span className="text-[12px] text-tierra font-medium">
                   {Object.keys(criterios).length}/15 ítems evaluados
                 </span>
                 {mensajeRubrica && (
                   <span className={`text-[12px] font-bold px-3 py-1 rounded-full ${
                     mensajeRubrica.includes('nube') || mensajeRubrica.includes('correctamente')
                       ? 'bg-moss/10 text-moss border border-moss/20'
-                      : 'bg-amber-100 text-amber-800 border border-amber-200'
+                      : 'bg-tarde/15 text-tarde border border-tarde/30'
                   }`}>
                     {mensajeRubrica}
                   </span>
@@ -1561,7 +1561,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   type="button"
                   onClick={() => guardarRubricaDirecto(tipoRubrica, criterios, observaciones)}
                   className={`px-5 py-2.5 rounded-full text-white text-[13px] font-bold transition shadow-sm ${
-                    tipoRubrica === 'post' ? 'bg-paramo hover:bg-[#1e3a0f]' : 'bg-terracota hover:bg-[#a65e2a]'
+                    tipoRubrica === 'post' ? 'bg-paramo hover:bg-paramo/90' : 'bg-terracota hover:bg-clay'
                   }`}
                 >
                   <Save className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> Guardar Rúbrica {tipoRubrica.toUpperCase()}
@@ -1585,7 +1585,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
             <DialogTitle className="sr-only">Crear actividad</DialogTitle>
             <div className="bg-slateProfesor text-white px-6 py-4 flex items-center justify-between">
               <div>
-                <h3 className="font-display font-bold text-lg flex items-center gap-2">
+                <h3 className="font-display font-bold text-lg text-white flex items-center gap-2">
                   <span><FilePlus className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                   <span>
                     {modoCreacionActividad === 'selector'
@@ -1618,7 +1618,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   <h4 className="font-display font-bold text-ink text-xl mb-2">
                     ¿Qué tipo de actividad deseas crear?
                   </h4>
-                  <p className="text-sm text-ink/60">
+                  <p className="text-sm text-tierra">
                     Puedes diseñar una guía ilustrada paso a paso o partir un video largo en fragmentos interactivos.
                   </p>
                 </div>
@@ -1636,7 +1636,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       <h5 className="font-display font-bold text-ink text-base">
                         Creación paso por paso
                       </h5>
-                      <p className="text-xs text-ink/60 mt-1 leading-relaxed">
+                      <p className="text-xs text-tierra mt-1 leading-relaxed">
                         Define la cantidad de pasos, escribe la instrucción de cada uno y adjunta fotos o videos cortos individuales.
                       </p>
                     </div>
@@ -1657,7 +1657,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       <h5 className="font-display font-bold text-ink text-base">
                         Dividir video en pasos
                       </h5>
-                      <p className="text-xs text-ink/60 mt-1 leading-relaxed">
+                      <p className="text-xs text-tierra mt-1 leading-relaxed">
                         Sube un video completo (ej. armado del molino), define cuántos pasos tiene y marca los segundos exactos de cada corte.
                       </p>
                     </div>
@@ -1676,7 +1676,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     <button
                       type="button"
                       onClick={() => setModoCreacionActividad('selector')}
-                      className="text-xs font-bold text-ink/60 hover:text-ink flex items-center gap-1"
+                      className="text-xs font-bold text-tierra hover:text-ink flex items-center gap-1"
                     >
                       ← Cambiar tipo de actividad
                     </button>
@@ -1686,7 +1686,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-ink/70 mb-1.5">
+                    <label className="block text-xs font-bold text-tierra mb-1.5">
                       Nombre de la Actividad *
                     </label>
                     <Input
@@ -1699,7 +1699,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-ink/70 mb-1.5">
+                    <label className="block text-xs font-bold text-tierra mb-1.5">
                       Portada (imagen de presentación)
                     </label>
                     {portadaNuevaAct ? (
@@ -1711,7 +1711,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-semibold text-ink">Portada cargada</p>
-                          <p className="text-[11px] text-ink/50">Se mostrará en la tarjeta de la actividad</p>
+                          <p className="text-[11px] text-tierra">Se mostrará en la tarjeta de la actividad</p>
                         </div>
                         <Button
                           variant="link"
@@ -1728,7 +1728,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         <span className="text-2xl"><Image className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                         <div>
                           <p className="text-xs font-bold text-ink">Subir imagen de portada</p>
-                          <p className="text-[11px] text-ink/50">JPG, PNG o WebP recomendado</p>
+                          <p className="text-[11px] text-tierra">JPG, PNG o WebP recomendado</p>
                         </div>
                         <input
                           type="file"
@@ -1748,7 +1748,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-bold text-ink/70">
+                      <label className="text-xs font-bold text-tierra">
                         Número de Pasos
                       </label>
                       <span className="text-xs font-bold text-paramo bg-mist px-2.5 py-0.5 rounded-full">
@@ -1793,7 +1793,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold text-ink/60 mb-1">
+                          <label className="block text-[11px] font-bold text-tierra mb-1">
                             Instrucción o texto del paso
                           </label>
                           <Textarea
@@ -1812,11 +1812,11 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold text-ink/60 mb-1">
+                          <label className="block text-[11px] font-bold text-tierra mb-1">
                             Multimedia (Foto o Video)
                           </label>
                           <div className="flex items-center gap-3">
-                            <label className="cursor-pointer bg-white border border-dashed border-border hover:border-paramo rounded-xl px-4 py-2 text-xs font-semibold text-ink/70 hover:text-paramo transition flex items-center gap-2 shadow-sm">
+                            <label className="cursor-pointer bg-white border border-dashed border-border hover:border-paramo rounded-xl px-4 py-2 text-xs font-semibold text-tierra hover:text-paramo transition flex items-center gap-2 shadow-sm">
                               <span><Paperclip className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                               <span>{pasoItem.multimedia ? 'Cambiar archivo' : 'Subir foto o video'}</span>
                               <input
@@ -1873,7 +1873,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   <button
                     type="button"
                     onClick={() => setModoCreacionActividad('selector')}
-                    className="px-5 py-2.5 rounded-full border border-border text-xs font-bold text-ink/70 hover:bg-white transition"
+                    className="px-5 py-2.5 rounded-full border border-border text-xs font-bold text-tierra hover:bg-white transition"
                   >
                     Atrás
                   </button>
@@ -1895,7 +1895,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     <button
                       type="button"
                       onClick={() => setModoCreacionActividad('selector')}
-                      className="text-xs font-bold text-ink/60 hover:text-ink flex items-center gap-1"
+                      className="text-xs font-bold text-tierra hover:text-ink flex items-center gap-1"
                     >
                       ← Cambiar tipo de actividad
                     </button>
@@ -1905,7 +1905,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-ink/70 mb-1.5">
+                    <label className="block text-xs font-bold text-tierra mb-1.5">
                       Nombre de la Actividad *
                     </label>
                     <Input
@@ -1918,7 +1918,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-ink/70 mb-1.5">
+                    <label className="block text-xs font-bold text-tierra mb-1.5">
                       Portada (imagen de presentación)
                     </label>
                     {portadaActVideo ? (
@@ -1930,7 +1930,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-semibold text-ink">Portada cargada</p>
-                          <p className="text-[11px] text-ink/50">Se mostrará en la tarjeta de la actividad</p>
+                          <p className="text-[11px] text-tierra">Se mostrará en la tarjeta de la actividad</p>
                         </div>
                         <Button
                           variant="link"
@@ -1947,7 +1947,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         <span className="text-2xl"><Image className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                         <div>
                           <p className="text-xs font-bold text-ink">Subir imagen de portada</p>
-                          <p className="text-[11px] text-ink/50">JPG, PNG o WebP recomendado</p>
+                          <p className="text-[11px] text-tierra">JPG, PNG o WebP recomendado</p>
                         </div>
                         <input
                           type="file"
@@ -1989,7 +1989,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     }}
                   >
                     <div className="flex items-center justify-between mb-2 pointer-events-none">
-                      <label className="text-xs font-bold text-ink/70">
+                      <label className="text-xs font-bold text-tierra">
                         Archivo de Video *
                       </label>
                       <span className="text-[11px] font-semibold text-terracota">
@@ -2009,7 +2009,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         <span className="text-sm font-bold text-ink pointer-events-none">
                           Arrastra tu video aquí o haz clic para seleccionarlo
                         </span>
-                        <span className="text-xs text-ink/50 pointer-events-none">Formatos MP4 o WebM · Procesamiento 100% local</span>
+                        <span className="text-xs text-tierra pointer-events-none">Formatos MP4 o WebM · Procesamiento 100% local</span>
                         <input
                           type="file"
                           accept="video/*"
@@ -2035,13 +2035,13 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                             className="w-full h-full object-contain"
                           />
                         </div>
-                        <div className="flex items-center justify-between text-xs text-ink/60 bg-white p-2.5 rounded-xl border border-border">
+                        <div className="flex items-center justify-between text-xs text-tierra bg-white p-2.5 rounded-xl border border-border">
                           <span className="flex items-center gap-1.5 font-medium">
                             <span>⏱️ Duración total:</span>
                             <strong className="text-ink font-bold font-mono">
                               {secondsToMmSs(videoDuracion)}
                             </strong>
-                            <span className="text-ink/40">({Math.round(videoDuracion)} segundos)</span>
+                            <span className="text-tierra">({Math.round(videoDuracion)} segundos)</span>
                           </span>
                           <label className="cursor-pointer text-terracota font-bold hover:underline flex items-center gap-1">
                             <span><RefreshCw className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
@@ -2063,7 +2063,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-bold text-ink/70">
+                      <label className="text-xs font-bold text-tierra">
                         Número de Pasos en que se dividirá el video
                       </label>
                       <span className="text-xs font-bold text-terracota bg-mist px-2.5 py-0.5 rounded-full">
@@ -2095,7 +2095,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       <h4 className="font-display font-bold text-ink text-sm">
                         ⏱️ Intervalos de tiempo por paso (MM:SS)
                       </h4>
-                      <span className="text-xs text-ink/50">
+                      <span className="text-xs text-tierra">
                         Formato Minutos:Segundos (ej. 01:30)
                       </span>
                     </div>
@@ -2143,7 +2143,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold text-ink/60 mb-1">
+                          <label className="block text-[11px] font-bold text-tierra mb-1">
                             Instrucción o subtítulo del paso
                           </label>
                           <Input
@@ -2161,7 +2161,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-[11px] font-bold text-ink/60 mb-1">
+                            <label className="block text-[11px] font-bold text-tierra mb-1">
                               Inicio (MM:SS)
                             </label>
                             <div className="flex items-center gap-1.5">
@@ -2179,12 +2179,12 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                                 placeholder="00:00"
                                 className="w-full"
 />
-                              <span className="text-[11px] text-ink/40 font-mono">({seg.start}s)</span>
+                              <span className="text-[11px] text-tierra font-mono">({seg.start}s)</span>
                             </div>
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-bold text-ink/60 mb-1">
+                            <label className="block text-[11px] font-bold text-tierra mb-1">
                               Fin (MM:SS)
                             </label>
                             <div className="flex items-center gap-1.5">
@@ -2202,7 +2202,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                                 placeholder="00:00"
                                 className="w-full"
 />
-                              <span className="text-[11px] text-ink/40 font-mono">({seg.end}s)</span>
+                              <span className="text-[11px] text-tierra font-mono">({seg.end}s)</span>
                             </div>
                           </div>
                         </div>
@@ -2215,7 +2215,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   <button
                     type="button"
                     onClick={() => setModoCreacionActividad('selector')}
-                    className="px-5 py-2.5 rounded-full border border-border text-xs font-bold text-ink/70 hover:bg-white transition"
+                    className="px-5 py-2.5 rounded-full border border-border text-xs font-bold text-tierra hover:bg-white transition"
                   >
                     Atrás
                   </button>

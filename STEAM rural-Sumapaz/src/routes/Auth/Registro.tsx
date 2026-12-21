@@ -78,7 +78,7 @@ export function Registro({ onSuccess, onIrALogin }: { onSuccess: () => void; onI
           </div>
           <div>
             <Label htmlFor="registro-email">
-              Correo <span className="font-normal text-ink/50">(opcional)</span>
+              Correo <span className="font-normal text-tierra">(opcional)</span>
             </Label>
             <Input id="registro-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
           </div>
@@ -91,7 +91,7 @@ export function Registro({ onSuccess, onIrALogin }: { onSuccess: () => void; onI
             <Input id="registro-confirmacion" type="password" value={confirmacion} onChange={(e) => setConfirmacion(e.target.value)} required autoComplete="new-password" />
           </div>
 
-          <p className="text-[12px] text-ink/55">Guarda bien tu PIN: por ahora no se puede recuperar.</p>
+          <p className="text-[12px] text-tierra">Guarda bien tu PIN: por ahora no se puede recuperar.</p>
 
           {error && <Alert variant="destructive">{error}</Alert>}
 

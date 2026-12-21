@@ -101,7 +101,7 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
           <Badge variant="accent">
             Paso {paso + 1} de {total}
           </Badge>
-          <span className="text-[13px] font-semibold text-ink/60">{progreso}%</span>
+          <span className="text-[13px] font-semibold text-tierra">{progreso}%</span>
         </div>
         <div className="px-5">
           <Progress value={progreso} className="h-2" aria-label="Progreso de la actividad" />
@@ -133,7 +133,7 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
                 />
               )
             ) : (
-              <div className="flex flex-col items-center justify-center gap-2 text-ink/40">
+              <div className="flex flex-col items-center justify-center gap-2 text-tierra">
                 <Wrench className="size-10" aria-hidden="true" />
                 <span className="text-[13px] font-semibold">Paso interactivo</span>
               </div>
@@ -144,7 +144,7 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
             <h3 className="font-display font-bold text-ink text-[17px] mb-1">
               Instrucción del Paso {paso + 1}
             </h3>
-            <p className="text-[14px] leading-relaxed text-ink/80">
+            <p className="text-[14px] leading-relaxed text-ink">
               {pasoActual?.texto || 'Sigue las instrucciones del profesor.'}
             </p>
           </div>

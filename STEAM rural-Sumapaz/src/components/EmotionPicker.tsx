@@ -40,7 +40,7 @@ export function EmotionPicker({ value, onSelect }: { value?: string; onSelect: (
             >
               {e.emoji}
             </span>
-            <span className={cn('text-[12px] font-semibold', selected ? 'text-paramo' : 'text-ink/55')}>{e.label}</span>
+            <span className={cn('text-[12px] font-semibold', selected ? 'text-paramo' : 'text-tierra')}>{e.label}</span>
           </button>
         )
       })}
