@@ -1,7 +1,11 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @source "../index.html";
 @source "./**/*.{ts,tsx}";
 @config "../tailwind.config.js";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
   --paper: #FDF8F0;
@@ -77,4 +81,51 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Tokens de shadcn/ui con la paleta de la app */
+:root {
+  --radius: 0.75rem;
+  --background: #FDF8F0;
+  --foreground: #1A2E1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A2E1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2E1A;
+  --primary: #2D5016;
+  --primary-foreground: #FFFFFF;
+  --secondary: #6B8F71;
+  --secondary-foreground: #FFFFFF;
+  --muted: #F5EDE0;
+  --muted-foreground: #4A5C6A;
+  --accent: #C47A3C;
+  --accent-foreground: #FFFFFF;
+  --destructive: #B3261E;
+  --input: #E8E0D0;
+  --ring: #C47A3C;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
