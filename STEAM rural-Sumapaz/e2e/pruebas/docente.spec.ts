@@ -61,6 +61,6 @@ test('el docente crea un curso, agrega un estudiante y lo encuentra al volver a 
 test('la sesión docente no sobrevive a recargar la página', async ({ page }) => {
   await crearCuenta(page)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Acceso Docente' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Acceso docente/i })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Cerrar sesión' })).toHaveCount(0)
 })
