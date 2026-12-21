@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils'
+
 const EMOJIS = [
   { id: 'feliz', emoji: '😄', label: 'Feliz' },
   { id: 'contento', emoji: '🙂', label: 'Bien' },
@@ -24,16 +26,21 @@ export function EmotionPicker({ value, onSelect }: { value?: string; onSelect: (
                 onSelect(e.id)
               }
             }}
-            className={`group flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-terracota focus-visible:outline-none ${selected ? 'bg-white shadow-paper scale-105 ring-2 ring-paramo/20' : 'hover:bg-white/60'}`}
+            className={cn(
+              'group flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-terracota focus-visible:outline-none',
+              selected ? 'bg-mist scale-105' : 'hover:bg-white/60'
+            )}
           >
             <span
               aria-hidden="true"
-              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-2xl border-2 transition ${selected ? 'border-paramo bg-white' : 'border-transparent bg-white/80'}`}
-              style={{ background: selected ? '#fff' : '#fff' }}
+              className={cn(
+                'size-12 sm:size-14 rounded-full bg-white flex items-center justify-center text-2xl border-2 transition',
+                selected ? 'border-paramo' : 'border-transparent'
+              )}
             >
               {e.emoji}
             </span>
-            <span className={`text-[11px] font-semibold tracking-wide ${selected ? 'text-paramo' : 'text-ink/50'}`}>{e.label}</span>
+            <span className={cn('text-[12px] font-semibold', selected ? 'text-paramo' : 'text-ink/55')}>{e.label}</span>
           </button>
         )
       })}

@@ -1,3 +1,9 @@
+import { KeyRound } from 'lucide-react'
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { useState } from 'react'
 import { adoptarDatosSinDueno, guardarProfesorLocal, obtenerProfesores } from '../../services/db'
 import {
@@ -80,70 +86,52 @@ export function Login({ onSuccess, onRegistrar }: { onSuccess: () => void; onReg
   }
 
   return (
-    <div className="w-full max-w-sm bg-white rounded-paper border border-[#E8E0D0] shadow-paper p-6 paper-texture">
-      <div className="text-center mb-6">
-        <div className="w-10 h-10 rounded-xl bg-paramo text-white flex items-center justify-center mx-auto mb-3">
-          ◈
+    <Card className="tape w-full max-w-sm paper-texture">
+      <CardHeader className="items-center text-center pt-8">
+        <div className="size-11 rounded-full bg-paramo text-white flex items-center justify-center mb-2">
+          <KeyRound className="size-5" aria-hidden="true" />
         </div>
-        <h2 className="font-display font-bold text-[20px] text-ink">
-          Acceso Docente
-        </h2>
-        <p className="text-[12px] text-ink/50">
-          Ingresa tu usuario / correo y tu contraseña o PIN
-        </p>
-      </div>
+        <CardTitle className="text-[22px]">Acceso docente</CardTitle>
+        <CardDescription>Ingresa tu usuario o correo y tu contraseña o PIN</CardDescription>
+      </CardHeader>
 
-      <form onSubmit={handleLogin} className="flex flex-col gap-3">
-        <div>
-          <label className="block text-[11px] font-bold text-ink/70 uppercase mb-1">
-            Usuario o Nombre del Docente *
-          </label>
-          <input
-            className="w-full bg-paper border border-[#E8E0D0] rounded-full px-4 py-2.5 text-[14px] outline-none focus:bg-white focus:border-paramo/30"
-            placeholder="Ej. Profe María"
-            value={identificador}
-            onChange={(e) => setIdentificador(e.target.value)}
-            required
-            autoComplete="username"
-          />
-        </div>
-
-        <div>
-          <label className="block text-[11px] font-bold text-ink/70 uppercase mb-1">
-            Contraseña o PIN de acceso *
-          </label>
-          <input
-            className="w-full bg-paper border border-[#E8E0D0] rounded-full px-4 py-2.5 text-[14px] outline-none focus:bg-white focus:border-paramo/30"
-            placeholder="Ingresa tu clave o PIN"
-            type="password"
-            value={pin}
-            onChange={(e) => setPin(e.target.value)}
-            required
-            autoComplete="current-password"
-          />
-        </div>
-
-        {error && (
-          <div className="bg-red-50 border border-red-100 rounded-xl px-3 py-2">
-            <p className="text-red-600 text-[13px]">{error}</p>
+      <CardContent>
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          <div>
+            <Label htmlFor="login-usuario">Usuario o nombre del docente</Label>
+            <Input
+              id="login-usuario"
+              placeholder="Ej. Profe María"
+              value={identificador}
+              onChange={(e) => setIdentificador(e.target.value)}
+              required
+              autoComplete="username"
+            />
           </div>
-        )}
 
-        <button
-          type="submit"
-          className="bg-paramo text-white rounded-full py-2.5 font-bold text-[14px] hover:bg-[#1e3a0f] transition shadow-paper mt-1"
-        >
-          Ingresar al Panel
-        </button>
-        <button
-          type="button"
-          onClick={onRegistrar}
-          className="text-[13px] font-semibold text-paramo hover:underline"
-        >
-          Crear cuenta
-        </button>
-      </form>
-    </div>
+          <div>
+            <Label htmlFor="login-pin">Contraseña o PIN de acceso</Label>
+            <Input
+              id="login-pin"
+              placeholder="Ingresa tu clave o PIN"
+              type="password"
+              value={pin}
+              onChange={(e) => setPin(e.target.value)}
+              required
+              autoComplete="current-password"
+            />
+          </div>
+
+          {error && <Alert variant="destructive">{error}</Alert>}
+
+          <Button type="submit" size="lg" className="mt-1">
+            Ingresar al Panel
+          </Button>
+          <Button type="button" variant="link" onClick={onRegistrar} className="self-center">
+            Crear cuenta
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   )
 }
-

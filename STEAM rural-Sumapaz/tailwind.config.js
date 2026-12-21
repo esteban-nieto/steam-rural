@@ -11,6 +11,7 @@ export default {
         moss: '#6B8F71',
         frailejon: '#A8C686',
         terracota: '#C47A3C',
+        clay: '#A35A2A',
         'terracota-light': '#E8A87C',
         slateProfesor: '#4A5C6A',
         mist: '#E8F0E8',
@@ -20,7 +21,7 @@ export default {
         accent: '#C47A3C',
       },
       fontFamily: {
-        display: ['Baloo 2', 'cursive'],
+        display: ['"Baloo 2"', 'cursive'],
         body: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {

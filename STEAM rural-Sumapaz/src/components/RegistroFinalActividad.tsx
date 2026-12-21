@@ -3,6 +3,9 @@ import { EmotionPicker } from './EmotionPicker'
 import { db, guardarProgresoLocal } from '../services/db'
 import type { Estudiante } from '../types/models'
 import { Check } from 'lucide-react'
+import { Alert } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { NativeSelect } from '@/components/ui/native-select'
 
 /** Al terminar una actividad, el estudiante indica quién es y cómo se siente. */
 export function RegistroFinalActividad({ actividadId, totalPasos }: { actividadId: string; totalPasos: number }) {
@@ -41,7 +44,12 @@ export function RegistroFinalActividad({ actividadId, totalPasos }: { actividadI
   }
 
   if (estado === 'guardado') {
-    return <p className="text-[13px] font-semibold text-paramo mt-3"><Check className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> ¡Registrado! Tu profe verá tu progreso.</p>
+    return (
+      <Alert variant="success" className="mt-3 font-semibold">
+        <Check aria-hidden="true" />
+        ¡Registrado! Tu profe verá tu progreso.
+      </Alert>
+    )
   }
 
   return (
@@ -52,11 +60,10 @@ export function RegistroFinalActividad({ actividadId, totalPasos }: { actividadI
         <p className="text-[12px] text-ink/50 mt-3">Pídele a tu profe que te agregue para guardar tu registro.</p>
       ) : (
         <div className="flex flex-col sm:flex-row gap-2 justify-center mt-3">
-          <select
+          <NativeSelect
             aria-label="Selecciona tu nombre"
             value={estudianteId}
             onChange={(e) => setEstudianteId(e.target.value)}
-            className="bg-paper border border-[#E8E0D0] rounded-full px-4 py-2 text-[13px]"
           >
             <option value="">Selecciona tu nombre</option>
             {estudiantes.map((e) => (
@@ -64,15 +71,10 @@ export function RegistroFinalActividad({ actividadId, totalPasos }: { actividadI
                 {e.nombre} ({e.curso})
               </option>
             ))}
-          </select>
-          <button
-            type="button"
-            onClick={guardar}
-            disabled={!estudianteId || !emocion}
-            className="bg-paramo text-white rounded-full px-5 py-2 font-bold text-[13px] disabled:opacity-40"
-          >
+          </NativeSelect>
+          <Button type="button" onClick={guardar} disabled={!estudianteId || !emocion}>
             Guardar
-          </button>
+          </Button>
         </div>
       )}
       {estado === 'error' && (

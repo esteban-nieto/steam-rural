@@ -1,7 +1,11 @@
 import { useRef, useState, useEffect } from 'react'
 import { RegistroFinalActividad } from '../../components/RegistroFinalActividad'
 import { Layout } from '../../components/Layout'
-import { Check, PartyPopper } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, PartyPopper, Pause, Play } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 
 type Checkpoint = { id: number; start: number; end: number; label: string }
 
@@ -119,24 +123,22 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
 
   return (
     <Layout title="Molino + Casa" onBack={onBack}>
-      <div className="bg-white rounded-paper border border-[#E8E0D0] shadow-paper overflow-hidden paper-texture">
+      <Card className="overflow-hidden paper-texture">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-          <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-white bg-terracota px-2.5 py-1 rounded-full">
+          <Badge variant="accent">
             Paso {cp.id} de {total}
-          </span>
-          <span className="text-[11px] font-medium text-ink/60">
-            {formatTime(cp.start)} → {formatTime(cp.end)}
+          </Badge>
+          <span className="text-[12px] font-medium text-ink/60 tabular-nums">
+            {formatTime(cp.start)} a {formatTime(cp.end)}
           </span>
         </div>
 
         <div className="px-5">
-          <div className="w-full bg-paper border border-[#E8E0D0] rounded-full h-2 overflow-hidden">
-            <div className="bg-paramo h-2 rounded-full transition-all" style={{ width: `${((idx + 1) / total) * 100}%` }} />
-          </div>
+          <Progress value={((idx + 1) / total) * 100} className="h-2" aria-label="Progreso del molino" />
         </div>
 
         <div className="p-5">
-          <div className="aspect-video w-full max-w-[calc(52vh*16/9)] mx-auto bg-black rounded-2xl overflow-hidden relative border border-[#E8E0D0]">
+          <div className="aspect-video w-full max-w-[calc(52vh*16/9)] mx-auto bg-black rounded-2xl overflow-hidden relative border border-border">
             <video
               ref={videoRef}
               src={videoSrc}
@@ -148,69 +150,62 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
               onPause={() => setIsPlaying(false)}
             />
           </div>
-          <p className="text-center text-[11px] font-bold tracking-widest uppercase text-moss mt-3">{cp.label}</p>
+          <p className="text-center text-[14px] font-semibold text-moss mt-3">{cp.label}</p>
 
           <div className="flex gap-2 justify-center mt-4">
-            <button
-              onClick={goPrev}
-              disabled={idx === 0}
-              className="px-5 py-2.5 rounded-full border border-[#E8E0D0] bg-white text-[13px] font-semibold disabled:opacity-30 hover:bg-paper focus-visible:ring-2 focus-visible:ring-terracota"
-            >
-              ← Anterior
-            </button>
+            <Button variant="outline" onClick={goPrev} disabled={idx === 0}>
+              <ArrowLeft aria-hidden="true" />
+              Anterior
+            </Button>
             {isPlaying ? (
-              <button
-                onClick={handlePause}
-                className="px-5 py-2.5 rounded-full bg-white border border-[#E8E0D0] text-[13px] font-semibold hover:bg-paper focus-visible:ring-2 focus-visible:ring-terracota"
-              >
+              <Button variant="outline" onClick={handlePause}>
+                <Pause aria-hidden="true" />
                 Pausar
-              </button>
+              </Button>
             ) : (
-              <button
-                onClick={handlePlay}
-                className="px-5 py-2.5 rounded-full bg-white border border-[#E8E0D0] text-[13px] font-semibold hover:bg-paper focus-visible:ring-2 focus-visible:ring-terracota"
-              >
+              <Button variant="outline" onClick={handlePlay}>
+                <Play aria-hidden="true" />
                 Reproducir
-              </button>
+              </Button>
             )}
             {idx === total - 1 ? (
               completado ? (
-                <span className="px-6 py-2.5 rounded-full bg-mist text-paramo border border-moss/20 font-bold text-[13px]"><Check className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> Completado</span>
+                <Badge variant="secondary" className="h-10 px-5 text-[13px]">
+                  <Check aria-hidden="true" />
+                  Completado
+                </Badge>
               ) : (
-                <button
+                <Button
                   onClick={() => {
                     setCompletado(true)
                     const v = videoRef.current
                     if (v) v.pause()
                   }}
-                  className="px-6 py-2.5 rounded-full bg-paramo text-white font-bold text-[13px] hover:bg-[#1e3a0f]"
                 >
                   Completar
-                </button>
+                </Button>
               )
             ) : (
-              <button
-                onClick={goNext}
-                className="px-5 py-2.5 rounded-full bg-paramo text-white text-[13px] font-semibold hover:bg-[#1e3a0f] focus-visible:ring-2 focus-visible:ring-terracota"
-              >
-                Siguiente →
-              </button>
+              <Button onClick={goNext}>
+                Siguiente
+                <ArrowRight aria-hidden="true" />
+              </Button>
             )}
           </div>
         </div>
-      </div>
+      </Card>
 
       {completado && (
-        <div className="bg-white rounded-paper border border-[#E8E0D0] shadow-paper p-6 mt-4 text-center paper-texture">
-          <p className="text-3xl mb-2"><PartyPopper className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></p>
+        <Card className="p-6 mt-4 text-center paper-texture">
+          <PartyPopper className="size-8 text-terracota mx-auto mb-2" aria-hidden="true" />
           <h3 className="font-display font-bold text-[18px] text-ink">¡Molino y casa terminados!</h3>
           <p className="text-[13px] text-ink/60 mt-2">Así debe quedar tu proyecto:</p>
-          <img src={`${import.meta.env.BASE_URL}videos/Portada.png`} alt="Molino y casa terminados - referencia final" className="w-full max-w-sm mx-auto mt-4 rounded-2xl border border-[#E8E0D0] object-contain" />
+          <img src={`${import.meta.env.BASE_URL}videos/Portada.png`} alt="Molino y casa terminados - referencia final" className="w-full max-w-sm mx-auto mt-4 rounded-2xl border border-border object-contain" />
           <RegistroFinalActividad actividadId="molino-casa" totalPasos={total} />
-        </div>
+        </Card>
       )}
 
-      <p className="text-center text-[11px] text-ink/40 mt-4">Video se pausa automáticamente al final del paso. Usa Reproducir para verlo de nuevo.</p>
+      <p className="text-center text-[12px] text-ink/45 mt-4">Video se pausa automáticamente al final del paso. Usa Reproducir para verlo de nuevo.</p>
     </Layout>
   )
 }

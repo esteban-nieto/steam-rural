@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+import { ArrowLeft } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Marca } from '@/components/Marca'
 
 export function Layout({
   children,
@@ -13,23 +16,15 @@ export function Layout({
 }) {
   return (
     <div className="min-h-screen bg-paper">
-      <header className="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-[#E8E0D0]">
+      <header className="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[56px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {onBack && (
-              <button
-                onClick={onBack}
-                aria-label="Volver"
-                className="w-8 h-8 rounded-full bg-white border border-[#E8E0D0] flex items-center justify-center hover:bg-mist transition text-ink focus-visible:ring-2 focus-visible:ring-terracota"
-              >
-                ←
-              </button>
+              <Button variant="outline" size="icon" onClick={onBack} aria-label="Volver" className="text-ink">
+                <ArrowLeft aria-hidden="true" />
+              </Button>
             )}
-            <div className="flex items-center gap-2">
-              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" aria-hidden="true" className="w-8 h-8 rounded-full" />
-              <span className="font-display font-bold text-[17px] tracking-tight text-ink">STEAM Rural</span>
-              <span className="hidden sm:inline text-[10px] font-bold tracking-[0.14em] uppercase text-white bg-paramo px-2 py-1 rounded-full">Sumapaz</span>
-            </div>
+            <Marca />
           </div>
           <div className="flex items-center gap-3">
             {title && <span className="font-display font-semibold text-paramo text-sm hidden md:block">{title}</span>}

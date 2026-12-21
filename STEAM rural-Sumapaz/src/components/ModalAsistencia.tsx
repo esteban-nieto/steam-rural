@@ -8,6 +8,10 @@ import {
 } from '../services/db'
 import type { Estudiante } from '../types/models'
 import { CalendarDays, Check, ClipboardList, Download, FileSpreadsheet, ListOrdered, Save, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 
 interface ModalAsistenciaProps {
   isOpen: boolean
@@ -281,9 +285,10 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
   })
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white rounded-2xl border border-[#E8E0D0] shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden paper-texture animate-in fade-in zoom-in-95 duration-150">
-        <div className="px-6 py-4 border-b border-[#E8E0D0] flex items-center justify-between bg-paper">
+    <Dialog open onOpenChange={(abierto) => !abierto && onClose()}>
+      <DialogContent showCloseButton={false} aria-describedby={undefined} className="p-0 gap-0 bg-white rounded-2xl max-w-4xl max-h-[92vh] flex flex-col overflow-hidden paper-texture">
+        <DialogTitle className="sr-only">Llamar a lista</DialogTitle>
+        <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-paper">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-paramo text-white flex items-center justify-center text-xl shadow-sm">
               <ClipboardList className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
@@ -300,17 +305,17 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white hover:bg-mist border border-[#E8E0D0] flex items-center justify-center text-ink/60 hover:text-ink font-bold text-sm transition"
+            className="w-8 h-8 rounded-full bg-white hover:bg-mist border border-border flex items-center justify-center text-ink/60 hover:text-ink font-bold text-sm transition"
           >
             <X className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="px-6 pt-3 border-b border-[#E8E0D0] flex items-center justify-between gap-2 bg-white">
+        <div className="px-6 pt-3 border-b border-border flex items-center justify-between gap-2 bg-white">
           <div className="flex gap-2">
             <button
               onClick={() => setTab('pasar_lista')}
-              className={`px-4 py-2 font-bold text-xs uppercase tracking-wider rounded-t-xl transition border-b-2 ${
+              className={`px-4 py-2 font-bold text-xs rounded-t-xl transition border-b-2 ${
                 tab === 'pasar_lista'
                   ? 'border-paramo text-paramo bg-mist/40'
                   : 'border-transparent text-ink/50 hover:text-ink'
@@ -320,7 +325,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
             </button>
             <button
               onClick={() => setTab('exportar')}
-              className={`px-4 py-2 font-bold text-xs uppercase tracking-wider rounded-t-xl transition border-b-2 ${
+              className={`px-4 py-2 font-bold text-xs rounded-t-xl transition border-b-2 ${
                 tab === 'exportar'
                   ? 'border-terracota text-terracota bg-orange-50/50'
                   : 'border-transparent text-ink/50 hover:text-ink'
@@ -340,25 +345,25 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
         <div className="flex-1 overflow-y-auto p-6">
           {tab === 'pasar_lista' ? (
             <div>
-              <div className="bg-paper border border-[#E8E0D0] rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-paper border border-border rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <label className="text-xs font-bold text-ink/70 uppercase">Fecha:</label>
-                  <input
+                  <label className="text-xs font-bold text-ink/70">Fecha:</label>
+                  <Input
                     type="date"
                     value={fechaSeleccionada}
                     onChange={(e) => setFechaSeleccionada(e.target.value)}
-                    className="bg-white border border-[#E8E0D0] rounded-full px-3.5 py-1.5 text-xs font-bold text-ink outline-none focus:border-paramo shadow-sm"
-                  />
+
+/>
 
                   {fechasDisponibles.length > 0 && (
                     <div className="flex items-center gap-1.5 ml-2">
                       <span className="text-[11px] text-ink/40">Días guardados:</span>
-                      <select
+                      <NativeSelect
                         value={fechasDisponibles.includes(fechaSeleccionada) ? fechaSeleccionada : ''}
                         onChange={(e) => {
                           if (e.target.value) setFechaSeleccionada(e.target.value)
                         }}
-                        className="bg-white border border-[#E8E0D0] rounded-full px-2.5 py-1 text-[11px] font-medium outline-none"
+                        
                       >
                         <option value="">Historial de fechas ({fechasDisponibles.length})</option>
                         {fechasDisponibles.map((f) => (
@@ -366,31 +371,32 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                             <CalendarDays className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> {f}
                           </option>
                         ))}
-                      </select>
+                      </NativeSelect>
                     </div>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase text-ink/40 mr-1">Rápido:</span>
+                  <span className="text-[11px] font-bold text-ink/40 mr-1">Rápido:</span>
                   <button
                     onClick={() => marcarTodos('presente')}
                     className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold border border-emerald-200 transition"
                   >
                     Todos Presentes
                   </button>
-                  <button
+                  <Button
+                    variant="destructive"
+                    size="sm"
                     onClick={() => marcarTodos('ausente')}
-                    className="px-3 py-1 rounded-full bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold border border-red-200 transition"
                   >
                     Todos Ausentes
-                  </button>
+                  </Button>
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3 mb-4 text-center">
                 <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">
+                  <span className="text-[11px] font-bold text-emerald-700 block">
                     Presentes
                   </span>
                   <span className="text-xl font-extrabold text-emerald-800">
@@ -398,7 +404,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                   </span>
                 </div>
                 <div className="bg-red-50 border border-red-200 rounded-xl p-2.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-red-700 block">
+                  <span className="text-[11px] font-bold text-red-700 block">
                     Faltas
                   </span>
                   <span className="text-xl font-extrabold text-red-800">
@@ -406,7 +412,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                   </span>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">
+                  <span className="text-[11px] font-bold text-amber-700 block">
                     Excusas
                   </span>
                   <span className="text-xl font-extrabold text-amber-800">
@@ -435,20 +441,20 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                         <span className="w-6 text-center text-xs font-extrabold text-ink/40">
                           {idx + 1}
                         </span>
-                        <div className="w-8 h-8 rounded-full bg-white border border-[#E8E0D0] flex items-center justify-center font-bold text-xs text-ink">
+                        <div className="w-8 h-8 rounded-full bg-white border border-border flex items-center justify-center font-bold text-xs text-ink">
                           {est.nombre.charAt(0).toUpperCase()}
                         </div>
                         <div>
                           <p className="font-bold text-[14px] text-ink leading-tight">
                             {est.nombre}
                           </p>
-                          <p className="text-[11px] text-ink/50 uppercase font-semibold">
+                          <p className="text-[11px] text-ink/50 font-semibold">
                             Curso {curso}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5 bg-white p-1 rounded-full border border-[#E8E0D0] shadow-sm">
+                      <div className="flex items-center gap-1.5 bg-white p-1 rounded-full border border-border shadow-sm">
                         <button
                           type="button"
                           onClick={() => toggleEstado(est.id, 'presente')}
@@ -485,13 +491,13 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                       </div>
 
                       <div className="w-full sm:w-auto flex-1 max-w-xs">
-                        <input
+                        <Input
                           type="text"
                           value={obs}
                           onChange={(e) => handleObservacion(est.id, e.target.value)}
                           placeholder="Observación (opcional)..."
-                          className="w-full bg-white border border-[#E8E0D0] rounded-full px-3 py-1 text-xs outline-none focus:border-paramo"
-                        />
+                          className="w-full"
+/>
                       </div>
                     </div>
                   )
@@ -507,7 +513,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
             </div>
           ) : (
             <div className="max-w-xl mx-auto space-y-6 py-4">
-              <div className="bg-paper border border-[#E8E0D0] rounded-2xl p-6 text-center space-y-4">
+              <div className="bg-paper border border-border rounded-2xl p-6 text-center space-y-4">
                 <div className="w-14 h-14 rounded-2xl bg-terracota/10 text-terracota flex items-center justify-center text-3xl mx-auto">
                   <FileSpreadsheet className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
                 </div>
@@ -524,7 +530,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                     className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col gap-1 ${
                       modoExportar === 'dia_actual'
                         ? 'border-terracota bg-white shadow-sm'
-                        : 'border-[#E8E0D0] bg-white/60 hover:border-ink/20'
+                        : 'border-border bg-white/60 hover:border-ink/20'
                     }`}
                   >
                     <input
@@ -542,7 +548,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                     className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col gap-1 ${
                       modoExportar === 'rango'
                         ? 'border-terracota bg-white shadow-sm'
-                        : 'border-[#E8E0D0] bg-white/60 hover:border-ink/20'
+                        : 'border-border bg-white/60 hover:border-ink/20'
                     }`}
                   >
                     <input
@@ -560,7 +566,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                     className={`p-3.5 rounded-xl border-2 cursor-pointer transition flex flex-col gap-1 ${
                       modoExportar === 'todas'
                         ? 'border-terracota bg-white shadow-sm'
-                        : 'border-[#E8E0D0] bg-white/60 hover:border-ink/20'
+                        : 'border-border bg-white/60 hover:border-ink/20'
                     }`}
                   >
                     <input
@@ -576,66 +582,68 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                 </div>
 
                 {modoExportar === 'rango' && (
-                  <div className="bg-white border border-[#E8E0D0] rounded-xl p-4 flex items-center justify-center gap-3 flex-wrap">
+                  <div className="bg-white border border-border rounded-xl p-4 flex items-center justify-center gap-3 flex-wrap">
                     <div className="text-left">
-                      <label className="text-[10px] font-bold text-ink/60 uppercase block mb-1">
+                      <label className="text-[11px] font-bold text-ink/60 block mb-1">
                         Desde:
                       </label>
-                      <input
+                      <Input
                         type="date"
                         value={fechaInicioExport}
                         onChange={(e) => setFechaInicioExport(e.target.value)}
-                        className="bg-paper border border-[#E8E0D0] rounded-lg px-3 py-1.5 text-xs font-bold outline-none"
-                      />
+
+/>
                     </div>
                     <span className="text-ink/40 font-bold mt-4">→</span>
                     <div className="text-left">
-                      <label className="text-[10px] font-bold text-ink/60 uppercase block mb-1">
+                      <label className="text-[11px] font-bold text-ink/60 block mb-1">
                         Hasta:
                       </label>
-                      <input
+                      <Input
                         type="date"
                         value={fechaFinExport}
                         onChange={(e) => setFechaFinExport(e.target.value)}
-                        className="bg-paper border border-[#E8E0D0] rounded-lg px-3 py-1.5 text-xs font-bold outline-none"
-                      />
+
+/>
                     </div>
                   </div>
                 )}
 
-                <button
+                <Button
+                  variant="accent"
+                  size="lg"
                   onClick={generarExcelAsistencias}
                   disabled={estudiantes.length === 0}
-                  className="w-full bg-terracota hover:bg-[#b03b22] text-white py-3 rounded-full font-bold text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full"
                 >
                   <span><Download className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                   <span>Descargar Archivo Excel (.xls)</span>
-                </button>
+                </Button>
               </div>
             </div>
           )}
         </div>
 
-        <div className="px-6 py-3.5 border-t border-[#E8E0D0] bg-paper flex items-center justify-between">
+        <div className="px-6 py-3.5 border-t border-border bg-paper flex items-center justify-between">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-full border border-[#E8E0D0] text-xs font-semibold text-ink/70 hover:bg-white transition"
+            className="px-5 py-2 rounded-full border border-border text-xs font-semibold text-ink/70 hover:bg-white transition"
           >
             Cerrar
           </button>
 
           {tab === 'pasar_lista' && (
-            <button
+            <Button
+              size="sm"
               onClick={guardarAsistencia}
               disabled={guardando || estudiantes.length === 0}
-              className="bg-paramo hover:bg-[#1e3a0f] text-white px-6 py-2 rounded-full text-xs font-bold shadow transition flex items-center gap-1.5 disabled:opacity-50"
             >
               <span><Save className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
               <span>{guardando ? 'Guardando...' : 'Guardar Asistencia del Día'}</span>
-            </button>
+            </Button>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }

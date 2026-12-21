@@ -2,7 +2,12 @@ import { useState, useRef, useEffect } from 'react'
 import { Layout } from '../../components/Layout'
 import { RegistroFinalActividad } from '../../components/RegistroFinalActividad'
 import type { Actividad } from '../../services/db'
-import { PartyPopper, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowRight, PartyPopper, Wrench } from 'lucide-react'
+import { Alert } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 
 interface Props {
   actividad: Actividad
@@ -91,24 +96,19 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
 
   return (
     <Layout title={actividad.nombre} onBack={onBack}>
-      <div className="bg-white rounded-paper border border-[#E8E0D0] shadow-paper overflow-hidden paper-texture">
+      <Card className="overflow-hidden paper-texture">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-          <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-white bg-clay px-2.5 py-1 rounded-full">
+          <Badge variant="accent">
             Paso {paso + 1} de {total}
-          </span>
-          <span className="text-[12px] font-bold text-ink/60">{progreso}%</span>
+          </Badge>
+          <span className="text-[13px] font-semibold text-ink/60">{progreso}%</span>
         </div>
         <div className="px-5">
-          <div className="w-full bg-paper border border-[#E8E0D0] rounded-full h-2 overflow-hidden">
-            <div
-              className="bg-paramo h-2 rounded-full transition-all duration-500"
-              style={{ width: `${progreso}%` }}
-            />
-          </div>
+          <Progress value={progreso} className="h-2" aria-label="Progreso de la actividad" />
         </div>
 
         <div className="p-5">
-          <div className="h-[45vh] min-h-[220px] max-h-[440px] bg-gradient-to-br from-mist/50 to-white rounded-2xl border border-[#E8E0D0] flex items-center justify-center overflow-hidden relative">
+          <div className="h-[45vh] min-h-[220px] max-h-[440px] bg-mist/40 rounded-2xl border border-border flex items-center justify-center overflow-hidden relative">
             {esVideoSegmentado ? (
               <video
                 ref={videoRef}
@@ -134,15 +134,13 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
               )
             ) : (
               <div className="flex flex-col items-center justify-center gap-2 text-ink/40">
-                <span className="text-4xl"><Wrench className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
-                <span className="text-[12px] font-bold tracking-widest uppercase">
-                  Paso interactivo
-                </span>
+                <Wrench className="size-10" aria-hidden="true" />
+                <span className="text-[13px] font-semibold">Paso interactivo</span>
               </div>
             )}
           </div>
 
-          <div className="mt-4 p-4 rounded-xl bg-paper/60 border border-[#E8E0D0]">
+          <div className="mt-4 p-4 rounded-2xl bg-paper border border-border">
             <h3 className="font-display font-bold text-ink text-[17px] mb-1">
               Instrucción del Paso {paso + 1}
             </h3>
@@ -152,35 +150,31 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
           </div>
 
           <div className="flex items-center justify-between gap-3 mt-5">
-            <button
-              onClick={() => setPaso((p) => Math.max(0, p - 1))}
-              disabled={paso === 0}
-              className="px-4 py-2.5 rounded-full border border-[#E8E0D0] text-ink/70 font-semibold text-sm hover:bg-paper disabled:opacity-30 disabled:pointer-events-none"
-            >
-              ← Anterior
-            </button>
+            <Button variant="outline" onClick={() => setPaso((p) => Math.max(0, p - 1))} disabled={paso === 0}>
+              <ArrowLeft aria-hidden="true" />
+              Anterior
+            </Button>
 
             {paso < total - 1 ? (
-              <button
-                onClick={marcarSiguiente}
-                className="flex-1 bg-paramo text-white py-2.5 px-5 rounded-full font-bold text-sm hover:bg-[#1e3a0f] transition shadow-paper"
-              >
-                Completar paso y seguir →
-              </button>
+              <Button onClick={marcarSiguiente} className="flex-1">
+                Completar paso y seguir
+                <ArrowRight aria-hidden="true" />
+              </Button>
             ) : (
-              <div className="flex-1 text-center py-2 px-4 bg-moss/20 text-moss font-bold text-sm rounded-full">
-                <PartyPopper className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> ¡Has completado todos los pasos!
-              </div>
+              <Alert variant="success" className="flex-1 w-auto text-center font-semibold">
+                <PartyPopper aria-hidden="true" />
+                ¡Has completado todos los pasos!
+              </Alert>
             )}
           </div>
 
           {paso === total - 1 && (
-            <div className="mt-6 pt-5 border-t border-[#E8E0D0] text-center">
+            <div className="mt-6 pt-5 border-t border-border text-center">
               <RegistroFinalActividad actividadId={actividad.id} totalPasos={total} />
             </div>
           )}
         </div>
-      </div>
+      </Card>
     </Layout>
   )
 }

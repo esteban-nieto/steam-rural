@@ -2,6 +2,11 @@ import { useState } from 'react'
 import { Layout } from '../../components/Layout'
 import { RegistroFinalActividad } from '../../components/RegistroFinalActividad'
 import { FileText, PartyPopper } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 
 const base = import.meta.env.BASE_URL
 const PASOS_EJEMPLO = [
@@ -33,19 +38,17 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
 
   return (
     <Layout title="Origami · Conejo" onBack={onBack}>
-      <div className="bg-white rounded-paper border border-[#E8E0D0] shadow-paper overflow-hidden paper-texture">
+      <Card className="overflow-hidden paper-texture">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-          <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-white bg-clay px-2.5 py-1 rounded-full">Paso {paso + 1} de {PASOS_EJEMPLO.length}</span>
-          <span className="text-[12px] font-bold text-ink/60">{progreso}%</span>
+          <Badge variant="accent">Paso {paso + 1} de {PASOS_EJEMPLO.length}</Badge>
+          <span className="text-[13px] font-semibold text-ink/60">{progreso}%</span>
         </div>
         <div className="px-5">
-          <div className="w-full bg-paper border border-[#E8E0D0] rounded-full h-2 overflow-hidden">
-            <div className="bg-paramo h-2 rounded-full transition-all duration-500" style={{ width: `${progreso}%` }} />
-          </div>
+          <Progress value={progreso} className="h-2" aria-label="Progreso del origami" />
         </div>
 
         <div className="p-5">
-          <div className="h-[45vh] min-h-[220px] max-h-[440px] bg-gradient-to-br from-mist/50 to-white rounded-2xl border border-[#E8E0D0] flex items-center justify-center overflow-hidden relative tape">
+          <div className="h-[45vh] min-h-[220px] max-h-[440px] bg-mist/40 rounded-2xl border border-border flex items-center justify-center overflow-hidden relative tape">
             <img
               src={PASOS_EJEMPLO[paso].img}
               alt={`Paso ${paso + 1}`}
@@ -56,40 +59,42 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
               }}
             />
             <div className="hidden absolute inset-0 items-center justify-center flex-col gap-2">
-              <span className="text-4xl"><FileText className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
-              <span className="text-[11px] font-bold tracking-widest uppercase text-ink/30">Imagen no disponible</span>
+              <FileText className="size-10 text-ink/30" aria-hidden="true" />
+              <span className="text-[13px] font-semibold text-ink/40">Imagen no disponible</span>
             </div>
           </div>
 
           <p className="text-center font-medium text-[14px] leading-relaxed text-ink mt-4 px-2">{PASOS_EJEMPLO[paso].desc}</p>
 
           <div className="flex gap-2 justify-center mt-5">
-            <button disabled={paso === 0} onClick={() => setPaso(paso - 1)} className="px-5 py-2.5 rounded-full border border-[#E8E0D0] bg-white text-[13px] font-semibold disabled:opacity-30 hover:bg-paper">
-              ← Anterior
-            </button>
+            <Button variant="outline" disabled={paso === 0} onClick={() => setPaso(paso - 1)}>
+              <ArrowLeft aria-hidden="true" />
+              Anterior
+            </Button>
             {paso === PASOS_EJEMPLO.length - 1 ? (
-              <button onClick={marcar} className={`px-6 py-2.5 rounded-full font-bold text-[13px] tracking-wide transition ${completados.has(paso) ? 'bg-mist text-paramo border border-moss/20' : 'bg-paramo text-white shadow-paper hover:bg-[#1e3a0f]'}`}>
+              <Button onClick={marcar} variant={completados.has(paso) ? 'secondary' : 'default'}>
                 {completados.has(paso) ? 'Completado' : 'Completar'}
-              </button>
+              </Button>
             ) : (
-              <button onClick={() => setPaso(paso + 1)} className="px-5 py-2.5 rounded-full border border-[#E8E0D0] bg-white text-[13px] font-semibold hover:bg-paper">
-                Siguiente →
-              </button>
+              <Button onClick={() => setPaso(paso + 1)}>
+                Siguiente
+                <ArrowRight aria-hidden="true" />
+              </Button>
             )}
           </div>
         </div>
-      </div>
+      </Card>
 
       {progreso === 100 && (
-        <div className="bg-white rounded-paper border border-[#E8E0D0] shadow-paper p-6 mt-4 text-center paper-texture">
-          <p className="text-3xl mb-2"><PartyPopper className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></p>
+        <Card className="p-6 mt-4 text-center paper-texture">
+          <PartyPopper className="size-8 text-terracota mx-auto mb-2" aria-hidden="true" />
           <h3 className="font-display font-bold text-[18px] text-ink">¡Muy bien!</h3>
           <p className="text-[14px] leading-relaxed text-ink mt-2">Ahora decóralo como tu animal favorito y podrás llevarlo siempre en tu cuaderno.</p>
           <RegistroFinalActividad actividadId="origami-conejo" totalPasos={PASOS_EJEMPLO.length} />
-        </div>
+        </Card>
       )}
 
-      <p className="text-center text-[11px] text-ink/30 mt-4">Tip del profe: marca cada paso solo cuando tu doblez quede bien definido.</p>
+      <p className="text-center text-[12px] text-ink/45 mt-4">Tip del profe: marca cada paso solo cuando tu doblez quede bien definido.</p>
     </Layout>
   )
 }

@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect } from 'react'
 import { Layout } from '../components/Layout'
-import { Maximize } from 'lucide-react'
+import { Maximize, Pause, Play } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 
 const HISTORIA = {
   titulo: 'El molino que dio luz al pueblo',
@@ -60,13 +62,13 @@ export function HistoriaPueblo({ onBack }: { onBack: () => void }) {
 
   return (
     <Layout title="Historia Pueblo Soleado" onBack={onBack}>
-      <div className="bg-white rounded-paper border border-[#E8E0D0] shadow-paper overflow-hidden paper-texture">
-        <div className="p-4 border-b border-[#E8E0D0] flex items-center gap-2">
-          <span className="text-[13px] font-medium text-ink/60">{HISTORIA.titulo}</span>
+      <Card className="overflow-hidden paper-texture">
+        <div className="px-5 py-4 border-b border-border flex items-center gap-2">
+          <h2 className="font-display font-bold text-[17px] text-ink">{HISTORIA.titulo}</h2>
         </div>
 
         <div className="p-5">
-          <div className="aspect-video w-full max-w-[calc(52vh*16/9)] mx-auto bg-black rounded-2xl overflow-hidden relative border border-[#E8E0D0]">
+          <div className="aspect-video w-full max-w-[calc(52vh*16/9)] mx-auto bg-black rounded-2xl overflow-hidden relative border border-border">
             <video
               ref={videoRef}
               src={`${import.meta.env.BASE_URL}${HISTORIA.video}`}
@@ -89,41 +91,33 @@ export function HistoriaPueblo({ onBack }: { onBack: () => void }) {
                 className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition"
                 aria-label="Reproducir historia"
               >
-                <span className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center text-2xl shadow-lg">▶</span>
+                <span className="size-16 rounded-full bg-white/90 text-paramo flex items-center justify-center shadow-lg">
+                  <Play className="size-7 fill-current translate-x-0.5" aria-hidden="true" />
+                </span>
               </button>
             )}
           </div>
 
           <div className="flex gap-2 justify-center mt-5 flex-wrap">
-            <button
-              onClick={handlePlay}
-              disabled={!canPlay}
-              className="px-6 py-2.5 rounded-full bg-paramo text-white font-bold text-[13px] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#1e3a0f] focus-visible:ring-2 focus-visible:ring-terracota"
-            >
-              {canPlay ? '▶ Reproducir' : 'Cargando...'}
-            </button>
+            <Button onClick={handlePlay} disabled={!canPlay}>
+              {canPlay && <Play className="fill-current" aria-hidden="true" />}
+              {canPlay ? 'Reproducir' : 'Cargando...'}
+            </Button>
             {isPlaying && (
-              <button
-                onClick={() => videoRef.current?.pause()}
-                className="px-6 py-2.5 rounded-full bg-white border border-[#E8E0D0] text-[13px] font-semibold hover:bg-paper"
-              >
+              <Button variant="outline" onClick={() => videoRef.current?.pause()}>
+                <Pause aria-hidden="true" />
                 Pausar
-              </button>
+              </Button>
             )}
-            <button
-              onClick={handleFullscreen}
-              disabled={!canPlay}
-              className="px-5 py-2.5 rounded-full bg-white border border-[#E8E0D0] text-[13px] font-semibold hover:bg-paper disabled:opacity-40 flex items-center gap-1.5"
-              aria-label="Pantalla completa"
-            >
-              <Maximize className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /> Pantalla completa
-            </button>
+            <Button variant="outline" onClick={handleFullscreen} disabled={!canPlay} aria-label="Pantalla completa">
+              <Maximize aria-hidden="true" />
+              Pantalla completa
+            </Button>
           </div>
 
-          {!canPlay && <p className="text-center text-[11px] text-ink/40 mt-2">El video se está descargando para reproducirse sin cortes offline.</p>}
+          {!canPlay && <p className="text-center text-[12px] text-ink/45 mt-2">El video se está descargando para reproducirse sin cortes offline.</p>}
         </div>
-      </div>
-
+      </Card>
     </Layout>
   )
 }
