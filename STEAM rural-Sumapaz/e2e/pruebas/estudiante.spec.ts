@@ -17,10 +17,10 @@ test('el estudiante completa el origami paso a paso', async ({ page }) => {
   const imagen = page.getByRole('img', { name: 'Paso 1' })
   await expect(imagen).toBeVisible()
   expect(await imagen.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
-  await expect(page.getByRole('button', { name: '← Anterior' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Anterior' })).toBeDisabled()
 
   for (let paso = 2; paso <= 11; paso++) {
-    await page.getByRole('button', { name: 'Siguiente →' }).click()
+    await page.getByRole('button', { name: 'Siguiente' }).click()
     await expect(page.getByText(`Paso ${paso} de 11`)).toBeVisible()
   }
   await expect(page.getByText('100%')).toBeVisible()
