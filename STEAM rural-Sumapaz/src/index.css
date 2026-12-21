@@ -85,7 +85,7 @@ body {
 
 /* Tokens de shadcn/ui con la paleta de la app */
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --background: #FDF8F0;
   --foreground: #1A2E1A;
   --card: #FFFFFF;
