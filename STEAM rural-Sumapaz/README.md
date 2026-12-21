@@ -25,6 +25,20 @@ npm run tauri:build
 
 Tauri genera los instaladores en `src-tauri/target/release/bundle`.
 
+## Pruebas de navegador
+
+La carpeta `e2e` tiene pruebas con Playwright que recorren la versión web de la app en escritorio y en celular: la portada, el origami paso a paso, el botón atrás, el registro y el ingreso docente, crear un curso con un estudiante y que la sesión no quede guardada al recargar. Corren en GitHub Actions en cada push.
+
+```powershell
+npm install
+cd e2e
+npm install
+npx playwright install chromium
+npx playwright test
+```
+
+Las pruebas compilan la app y la sirven con `vite preview`; no necesitan Tauri.
+
 ## Carpeta para compartir
 
 La carpeta incluye `app.exe` como lanzador y `Instalador STEAM rural-Sumapaz.exe`.
