@@ -5,13 +5,13 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] font-bold transition-[color,background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-clay',
-        accent: 'bg-accent text-accent-foreground hover:bg-clay',
-        outline: 'border-2 border-paramo bg-card text-paramo hover:bg-paper-deep',
+        default: 'bg-primary text-primary-foreground border-2 border-paramo shadow-[3px_3px_0_var(--paramo)] hover:bg-clay hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--paramo)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+        accent: 'bg-accent text-accent-foreground border-2 border-paramo shadow-[3px_3px_0_var(--paramo)] hover:bg-clay hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--paramo)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+        outline: 'border-2 border-paramo bg-card text-paramo shadow-[3px_3px_0_var(--paramo)] hover:bg-paper-deep hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
         secondary: 'bg-paper-deep text-paramo hover:bg-[#EAE0CC]',
         ghost: 'text-tierra hover:bg-paper-deep hover:text-paramo',
         destructive: 'bg-ausente-suave text-ausente hover:bg-ausente/15',

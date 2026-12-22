@@ -1,4 +1,4 @@
-import { KeyRound } from 'lucide-react'
+import { DibujoLapiz } from '@/components/Ilustraciones'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -86,12 +86,12 @@ export function Login({ onSuccess, onRegistrar }: { onSuccess: () => void; onReg
   }
 
   return (
-    <Card className="tape w-full max-w-sm paper-texture">
+    <Card className="cinta-esquinas recorte-calmo hoja-cuadricula w-full max-w-sm entra-rebotando">
       <CardHeader className="items-center text-center pt-8">
-        <div className="size-11 rounded-full bg-paramo text-white flex items-center justify-center mb-2">
-          <KeyRound className="size-5" aria-hidden="true" />
+        <div className="menea size-20 rounded-[45%_55%_50%_50%] bg-[#E6EFE6] border-2 border-paramo flex items-center justify-center mb-2 shadow-[3px_3px_0_var(--paramo)]">
+          <DibujoLapiz className="size-14" />
         </div>
-        <CardTitle className="text-[22px]">Acceso docente</CardTitle>
+        <CardTitle className="text-[28px] font-extrabold">Acceso docente</CardTitle>
         <CardDescription>Ingresa tu usuario o correo y tu contraseña o PIN</CardDescription>
       </CardHeader>
 

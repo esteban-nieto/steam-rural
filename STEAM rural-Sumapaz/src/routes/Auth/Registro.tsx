@@ -3,7 +3,7 @@ import { adoptarDatosSinDueno, guardarProfesorLocal, obtenerProfesores } from '.
 import { PIN_MINIMO, crearCredencial, sinCredenciales } from '../../services/auth'
 import { useAppStore } from '../../stores/app.store'
 import type { Profesor } from '../../types/models'
-import { UserPlus } from 'lucide-react'
+import { DibujoHoja } from '@/components/Ilustraciones'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -61,12 +61,12 @@ export function Registro({ onSuccess, onIrALogin }: { onSuccess: () => void; onI
   }
 
   return (
-    <Card className="tape w-full max-w-sm paper-texture">
+    <Card className="cinta-esquinas recorte-calmo hoja-cuadricula w-full max-w-sm entra-rebotando">
       <CardHeader className="items-center text-center pt-8">
-        <div className="size-11 rounded-full bg-clay text-white flex items-center justify-center mb-2">
-          <UserPlus className="size-5" aria-hidden="true" />
+        <div className="menea size-20 rounded-[45%_55%_50%_50%] bg-[#E6EFE6] border-2 border-paramo flex items-center justify-center mb-2 shadow-[3px_3px_0_var(--paramo)]">
+          <DibujoHoja className="size-14" />
         </div>
-        <CardTitle className="text-[22px]">Crear cuenta docente</CardTitle>
+        <CardTitle className="text-[28px] font-extrabold">Crear cuenta docente</CardTitle>
         <CardDescription>Tus datos se guardan solo en este equipo</CardDescription>
       </CardHeader>
 

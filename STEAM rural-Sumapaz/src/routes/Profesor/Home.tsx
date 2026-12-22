@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useState, useEffect } from 'react'
 import type { Estudiante } from '../../types/models'
 import { Layout } from '../../components/Layout'
+import { DibujoEngranaje, DibujoLapiz } from '../../components/Ilustraciones'
 import { EmotionPicker } from '../../components/EmotionPicker'
 import { ModalP2PSync } from '../../components/ModalP2PSync'
 import { ModalAsistencia } from '../../components/ModalAsistencia'
@@ -909,6 +910,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
   return (
     <Layout
       title="Panel Profesor"
+      variante="docente"
       onBack={onCerrarSesion}
       rightAction={
         onCerrarSesion && (
@@ -924,17 +926,19 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
         )
       }
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2">
-          <Badge>
-            {estudiantes.length} {estudiantes.length === 1 ? 'estudiante' : 'estudiantes'}
-          </Badge>
-          {curso && (
-            <>
-              <span className="text-[12px] text-tierra">en</span>
-              <span className="font-display font-bold text-ink">{curso}</span>
-            </>
-          )}
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div className="flex items-center gap-4">
+          <DibujoEngranaje className="size-14 sm:size-16 gira-lento hidden sm:block" />
+          <div>
+            <p className="text-[13px] font-bold uppercase tracking-wide text-tierra">Cuaderno del docente</p>
+            <h1 className="font-display font-extrabold text-[30px] sm:text-[36px] leading-tight text-ink">{curso || 'Mis cursos'}</h1>
+            <div className="flex items-center gap-2 mt-1">
+              <Badge>
+                {estudiantes.length} {estudiantes.length === 1 ? 'estudiante' : 'estudiantes'}
+              </Badge>
+              {curso && <span className="text-[13px] text-tierra">en este curso</span>}
+            </div>
+          </div>
         </div>
 
         <DropdownMenu>
@@ -998,18 +1002,18 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
         </DropdownMenu>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 mb-6">
-        {cursos.map((c) => (
-          <div key={c} className="inline-flex items-center">
-            <Button
-              variant={curso === c ? 'default' : 'outline'}
+      <div className="flex flex-wrap items-end gap-1.5 pl-2 border-b-[2.5px] border-paramo mb-8">
+        {cursos.map((c, i) => (
+          <div key={c} className="inline-flex items-end">
+            <button
+              type="button"
               onClick={() => setCurso(c)}
               aria-pressed={curso === c}
               aria-label={`Curso ${c}`}
-              className={curso === c ? 'bg-slateProfesor hover:bg-slateProfesor/90' : 'text-tierra'}
+              className={`pestana !mb-[-2.5px] ${['pestana-verde', 'pestana-azul', 'pestana-cobre'][i % 3]}`}
             >
               {c}
-            </Button>
+            </button>
             {cursos.length > 1 && (
               <button
                 type="button"
@@ -1026,7 +1030,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
             )}
           </div>
         ))}
-        <span className="flex items-center gap-1 bg-white border border-border rounded-full p-1">
+        <span className="flex items-center gap-1 mb-1.5 ml-1 bg-white/80 border-2 border-dashed border-paramo/40 rounded-[14px] p-1">
           <input
             value={nuevoCurso}
             onChange={(e) => setNuevoCurso(e.target.value)}
@@ -1040,9 +1044,9 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
         </span>
       </div>
 
-      <Card className="mb-6 paper-texture">
+      <Card className="mb-8 tape !bg-[#FBF1D6] !border-2 !border-paramo !shadow-[3px_4px_0_var(--paramo)] !rounded-[6px_14px_8px_12px] max-w-2xl">
         <CardHeader>
-          <CardTitle>Agregar estudiante</CardTitle>
+          <CardTitle className="text-[22px] font-extrabold">Agregar estudiante</CardTitle>
           <CardDescription>Solo nombre y curso. El registro se hace al seleccionar.</CardDescription>
         </CardHeader>
         <CardContent className="flex gap-2">
@@ -1051,17 +1055,20 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
         </CardContent>
       </Card>
 
-      <div className="grid gap-3">
-        {estudiantes.map((e) => (
-          <button key={e.id} onClick={() => abrirEstudiante(e)} className="group w-full text-left bg-card rounded-2xl border border-border p-4 flex items-center gap-4 hover:shadow-paper hover:border-moss/40 transition outline-none focus-visible:ring-2 focus-visible:ring-terracota text-ink" aria-label={`Ver detalle de ${e.nombre}`}>
-            <div className="w-10 h-10 rounded-full bg-mist border border-moss/20 flex items-center justify-center font-display font-bold text-paramo">{e.nombre.charAt(0).toUpperCase()}</div>
-            <div className="flex-1"><p className="font-semibold text-[14px] leading-none">{e.nombre}</p><p className="text-[12px] font-semibold text-moss mt-1">{e.curso}</p></div>
-            <span className="text-[12px] font-semibold text-tierra group-hover:text-paramo">Registrar →</span>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {estudiantes.map((e, i) => (
+          <button key={e.id} onClick={() => abrirEstudiante(e)} className="recorte-calmo group w-full text-left overflow-hidden flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 outline-none focus-visible:ring-4 focus-visible:ring-cobre/50 text-ink" aria-label={`Ver detalle de ${e.nombre}`}>
+            <span aria-hidden="true" className={`h-3 ${['bg-quebrada', 'bg-hoja', 'bg-paramo', 'bg-frailejon'][i % 4]}`} />
+            <span className="flex items-center gap-4 p-4 bg-[repeating-linear-gradient(180deg,transparent_0_27px,rgba(47,102,144,0.12)_27px_28px)]">
+              <span className="size-12 rounded-full bg-paper-deep border-2 border-paramo flex items-center justify-center font-display font-extrabold text-[20px] text-paramo shrink-0">{e.nombre.charAt(0).toUpperCase()}</span>
+              <span className="flex-1 min-w-0"><span className="block font-display font-bold text-[18px] leading-tight truncate">{e.nombre}</span><span className="block text-[13px] font-semibold text-quebrada mt-0.5">{e.curso}</span></span>
+              <span className="text-[13px] font-bold text-cobre group-hover:translate-x-1 transition-transform">Registrar →</span>
+            </span>
           </button>
         ))}
         {estudiantes.length === 0 && (
-          <div className="bg-white rounded-paper border border-dashed border-border p-10 text-center">
-            <p className="text-2xl mb-2"><ClipboardList className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></p><p className="font-display font-bold text-ink">{curso ? `Sin estudiantes en ${curso}` : 'Aún no tienes cursos'}</p><p className="text-[13px] text-tierra">{curso ? 'Agrega el primer nombre arriba.' : 'Escribe el nombre del curso y pulsa «+ Curso».'}</p>
+          <div className="sm:col-span-2 lg:col-span-3 rounded-[14px] border-2 border-dashed border-paramo/40 bg-white/70 p-10 text-center">
+            <DibujoLapiz className="size-16 mx-auto mb-2" /><p className="font-display font-bold text-ink">{curso ? `Sin estudiantes en ${curso}` : 'Aún no tienes cursos'}</p><p className="text-[13px] text-tierra">{curso ? 'Agrega el primer nombre arriba.' : 'Escribe el nombre del curso y pulsa «+ Curso».'}</p>
           </div>
         )}
       </div>

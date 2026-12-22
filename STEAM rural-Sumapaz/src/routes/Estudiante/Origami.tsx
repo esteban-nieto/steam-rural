@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Layout } from '../../components/Layout'
+import { DibujoGrulla } from '../../components/Ilustraciones'
 import { RegistroFinalActividad } from '../../components/RegistroFinalActividad'
 import { FileText, PartyPopper } from 'lucide-react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -38,9 +38,9 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
 
   return (
     <Layout title="Origami · Conejo" onBack={onBack}>
-      <Card className="overflow-hidden paper-texture">
+      <Card className="overflow-visible recorte-calmo">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-          <Badge variant="accent">Paso {paso + 1} de {PASOS_EJEMPLO.length}</Badge>
+          <span className="sticker inline-flex bg-cobre text-white text-[16px]">Paso {paso + 1} de {PASOS_EJEMPLO.length}</span>
           <span className="text-[13px] font-semibold text-tierra">{progreso}%</span>
         </div>
         <div className="px-5">
@@ -86,9 +86,12 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
       </Card>
 
       {progreso === 100 && (
-        <Card className="p-6 mt-4 text-center paper-texture">
-          <PartyPopper className="size-8 text-terracota mx-auto mb-2" aria-hidden="true" />
-          <h3 className="font-display font-bold text-[18px] text-ink">¡Muy bien!</h3>
+        <Card className="p-6 mt-6 text-center recorte-calmo cinta-esquinas entra-rebotando">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <PartyPopper className="size-8 text-terracota" aria-hidden="true" />
+            <DibujoGrulla className="size-16 menea" />
+          </div>
+          <h3 className="font-display font-extrabold text-[30px] text-ink">¡Muy bien!</h3>
           <p className="text-[14px] leading-relaxed text-ink mt-2">Ahora decóralo como tu animal favorito y podrás llevarlo siempre en tu cuaderno.</p>
           <RegistroFinalActividad actividadId="origami-conejo" totalPasos={PASOS_EJEMPLO.length} />
         </Card>

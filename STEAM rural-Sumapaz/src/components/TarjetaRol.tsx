@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 const tonos = {
-  moss: { borde: 'hover:border-moss', icono: 'bg-mist text-moss' },
-  paramo: { borde: 'hover:border-paramo', icono: 'bg-paper-deep text-paramo' },
+  moss: { sticker: 'bg-quebrada text-white', fondo: 'bg-quebrada-suave' },
+  paramo: { sticker: 'bg-paramo text-frailejon', fondo: 'bg-[#E6EFE6]' },
 }
 
 type TarjetaRolProps = {
@@ -11,26 +11,31 @@ type TarjetaRolProps = {
   descripcion: string
   icono: ReactNode
   tono: keyof typeof tonos
-  inclinacion?: string
+  giro?: number
+  etiqueta?: string
+  retraso?: number
   onClick: () => void
 }
 
-// Tarjeta de papel con cinta: la inclinación se endereza al pasar el cursor.
-export function TarjetaRol({ titulo, descripcion, icono, tono, inclinacion, onClick }: TarjetaRolProps) {
+// Recorte de cartulina: se endereza y salta un poco al pasar el cursor.
+export function TarjetaRol({ titulo, descripcion, icono, tono, giro = 0, etiqueta, retraso = 0, onClick }: TarjetaRolProps) {
+  const estilo = { '--giro': `${giro}deg`, '--retraso': `${retraso}ms` } as CSSProperties
   return (
     <button
       onClick={onClick}
-      className={cn(
-        'tape group bg-white rounded-paper border-2 border-border px-6 pt-9 pb-7 text-center shadow-paper transition duration-300 hover:rotate-0 hover:shadow-lift motion-reduce:rotate-0 outline-none focus-visible:ring-2 focus-visible:ring-terracota focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
-        tonos[tono].borde,
-        inclinacion
-      )}
+      style={estilo}
+      className="recorte entra-rebotando group tape px-6 pt-10 pb-7 text-center outline-none focus-visible:ring-4 focus-visible:ring-cobre/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
     >
-      <div className={cn('size-16 rounded-full flex items-center justify-center mx-auto mb-4 [&_svg]:size-8', tonos[tono].icono)}>
+      {etiqueta && (
+        <span className={cn('sticker inline-flex absolute -top-4 -right-3 text-[13px]', tonos[tono].sticker)} style={{ '--giro': '8deg' } as CSSProperties}>
+          {etiqueta}
+        </span>
+      )}
+      <div className={cn('menea size-28 rounded-[40%_60%_55%_45%/50%_45%_55%_50%] flex items-center justify-center mx-auto mb-4 [&_svg]:size-20', tonos[tono].fondo)}>
         {icono}
       </div>
-      <h2 className="font-display font-bold text-[23px] text-ink mb-1">{titulo}</h2>
-      <p className="text-[14px] text-tierra text-balance">{descripcion}</p>
+      <h2 className="font-display font-extrabold text-[28px] leading-tight text-ink mb-1">{titulo}</h2>
+      <p className="text-[15px] text-tierra text-balance">{descripcion}</p>
     </button>
   )
 }

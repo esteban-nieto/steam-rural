@@ -62,7 +62,7 @@ export function HistoriaPueblo({ onBack }: { onBack: () => void }) {
 
   return (
     <Layout title="Historia Pueblo Soleado" onBack={onBack}>
-      <Card className="overflow-hidden paper-texture">
+      <Card className="overflow-hidden recorte-calmo">
         <div className="px-5 py-4 border-b border-border flex items-center gap-2">
           <h2 className="font-display font-bold text-[17px] text-ink">{HISTORIA.titulo}</h2>
         </div>

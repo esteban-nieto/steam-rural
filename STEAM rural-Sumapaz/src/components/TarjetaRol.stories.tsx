@@ -1,6 +1,6 @@
 import preview from '../../.storybook/preview'
 import { fn } from 'storybook/test'
-import { ClipboardList, Sprout } from 'lucide-react'
+import { DibujoEngranaje, DibujoGrulla } from './Ilustraciones'
 
 import { TarjetaRol } from './TarjetaRol'
 
@@ -11,7 +11,7 @@ const meta = preview.meta({
   args: { onClick: fn() },
   decorators: [
     (Story) => (
-      <div className="max-w-xs pt-4">
+      <div className="max-w-xs p-6 fondo-kraft">
         <Story />
       </div>
     ),
@@ -22,9 +22,10 @@ export const Estudiante = meta.story({
   args: {
     titulo: 'Soy estudiante',
     descripcion: 'Hacer origami, construir molinos y explorar actividades',
-    icono: <Sprout aria-hidden="true" />,
+    icono: <DibujoGrulla />,
     tono: 'moss',
-    inclinacion: '-rotate-1',
+    giro: -2,
+    etiqueta: '¡A crear!',
   },
 })
 
@@ -32,8 +33,9 @@ export const Docente = meta.story({
   args: {
     titulo: 'Soy docente',
     descripcion: 'Evaluar rúbricas, registrar estudiantes y crear actividades',
-    icono: <ClipboardList aria-hidden="true" />,
+    icono: <DibujoEngranaje />,
     tono: 'paramo',
-    inclinacion: 'rotate-1',
+    giro: 2,
+    etiqueta: 'Profes',
   },
 })

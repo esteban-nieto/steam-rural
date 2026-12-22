@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
 const DIENTES = [0, 45, 90, 135, 180, 225, 270, 315]
@@ -36,11 +35,11 @@ export function SimboloMarca({ tamano = 32, sobreColor = false, className }: Sim
 export function Marca() {
   return (
     <div className="flex items-center gap-2">
-      <SimboloMarca tamano={32} />
-      <span className="font-display font-extrabold text-[19px] leading-none tracking-tight text-paramo">
+      <SimboloMarca tamano={36} className="drop-shadow-[2px_2px_0_rgba(45,80,22,0.9)]" />
+      <span className="font-display font-extrabold text-[21px] leading-none tracking-tight text-paramo whitespace-nowrap">
         STEAM <span className="text-cobre">Rural</span>
       </span>
-      <Badge variant="secondary" className="hidden sm:inline-flex">Sumapaz</Badge>
+      <span className="sticker hidden sm:inline-flex bg-paramo text-frailejon text-[12px] ml-1 !py-0">Sumapaz</span>
     </div>
   )
 }

@@ -123,9 +123,9 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
 
   return (
     <Layout title="Molino + Casa" onBack={onBack}>
-      <Card className="overflow-hidden paper-texture">
+      <Card className="overflow-hidden recorte-calmo">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-          <Badge variant="accent">
+          <Badge variant="accent" className="sticker inline-flex text-[15px]">
             Paso {cp.id} de {total}
           </Badge>
           <span className="text-[12px] font-medium text-tierra tabular-nums">
@@ -196,7 +196,7 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
       </Card>
 
       {completado && (
-        <Card className="p-6 mt-4 text-center paper-texture">
+        <Card className="p-6 mt-6 text-center recorte-calmo cinta-esquinas">
           <PartyPopper className="size-8 text-terracota mx-auto mb-2" aria-hidden="true" />
           <h3 className="font-display font-bold text-[18px] text-ink">¡Molino y casa terminados!</h3>
           <p className="text-[13px] text-tierra mt-2">Así debe quedar tu proyecto:</p>

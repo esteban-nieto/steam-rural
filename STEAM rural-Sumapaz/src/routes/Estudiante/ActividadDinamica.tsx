@@ -96,9 +96,9 @@ export function ActividadDinamica({ actividad, onBack }: Props) {
 
   return (
     <Layout title={actividad.nombre} onBack={onBack}>
-      <Card className="overflow-hidden paper-texture">
+      <Card className="overflow-hidden recorte-calmo">
         <div className="px-5 pt-5 pb-3 flex items-center justify-between">
-          <Badge variant="accent">
+          <Badge variant="accent" className="sticker inline-flex text-[15px]">
             Paso {paso + 1} de {total}
           </Badge>
           <span className="text-[13px] font-semibold text-tierra">{progreso}%</span>

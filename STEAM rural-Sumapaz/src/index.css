@@ -23,9 +23,6 @@
     background: var(--paper);
     color: var(--paramo);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(at 20% 30%, rgba(45,80,22,0.05) 0px, transparent 50%),
-      radial-gradient(at 80% 80%, rgba(168,90,31,0.04) 0px, transparent 50%);
   }
 }
 
@@ -64,9 +61,6 @@
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
 
 /* Paleta de marca STEAM Rural: 60 % neutros, 30 % verde, 10 % cobre */
 :root {
@@ -167,4 +161,181 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
+
+/* ---------- Cuaderno de taller ---------- */
+
+/* Papel kraft: fibras y motas dibujadas solo con degradados */
+.fondo-kraft {
+  background-color: #f6ecdc;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(168, 90, 31, 0.09) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 63% 72%, rgba(101, 94, 80, 0.10) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 81% 31%, rgba(168, 90, 31, 0.07) 0 1.2px, transparent 1.8px),
+    repeating-linear-gradient(97deg, rgba(196, 122, 60, 0.05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(8deg, rgba(101, 94, 80, 0.035) 0 1px, transparent 1px 11px),
+    linear-gradient(180deg, #f8efe0, #f1e4cf);
+  background-size: 140px 140px, 90px 90px, 170px 170px, auto, auto, auto;
+}
+
+/* Hoja rayada del estudiante, con margen cobre */
+.hoja-rayada {
+  background-color: #fffdf8;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(47, 102, 144, 0.13) 31px 32px);
+}
+@media (min-width: 640px) {
+  .hoja-rayada {
+    background-image:
+      linear-gradient(90deg, transparent 46px, rgba(168, 90, 31, 0.35) 46px 48px, transparent 48px),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(47, 102, 144, 0.13) 31px 32px);
+  }
+}
+
+/* Hoja cuadriculada del docente: más tranquila */
+.hoja-cuadricula {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(rgba(47, 102, 144, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 102, 144, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Anillos de la espiral */
+.espiral {
+  height: 26px;
+  background-image:
+    radial-gradient(circle at 50% 70%, #f1e4cf 0 6px, rgba(45, 80, 22, 0.55) 6.5px 7.5px, transparent 8px),
+    linear-gradient(90deg, transparent 0 calc(50% - 2px), rgba(101, 94, 80, 0.55) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px));
+  background-size: 34px 26px, 34px 14px;
+  background-repeat: repeat-x;
+  background-position: 6px 0, 6px 0;
+}
+
+/* Espiral vertical a la izquierda de la hoja */
+.espiral-v {
+  background-image:
+    linear-gradient(180deg, transparent 0 9px, rgba(101, 94, 80, 0.6) 9px 13px, transparent 13px),
+    radial-gradient(circle at 70% 50%, #f1e4cf 0 5.5px, rgba(45, 80, 22, 0.6) 6px 7.5px, transparent 8px);
+  background-size: 18px 30px, 26px 30px;
+  background-repeat: repeat-y;
+  background-position: 0 0, 0 0;
+}
+
+/* Recorte de cartulina: bordes irregulares y sombra desplazada */
+.recorte {
+  position: relative;
+  background-color: #fffdf8;
+  border: 2.5px solid var(--paramo);
+  border-radius: 20px 8px 22px 10px / 10px 22px 8px 20px;
+  box-shadow: 6px 7px 0 var(--paramo);
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+button.recorte:hover, a.recorte:hover, .recorte-interactivo:hover {
+  transform: rotate(0deg) translate(-3px, -4px);
+  box-shadow: 10px 12px 0 var(--paramo);
+}
+button.recorte:active, .recorte-interactivo:active {
+  transform: rotate(0deg) translate(3px, 4px);
+  box-shadow: 2px 2px 0 var(--paramo);
+}
+.recorte-hoja {
+  position: relative;
+  background-color: #fffdf8;
+  border: 2.5px solid var(--paramo);
+  border-radius: 22px 10px 24px 12px / 12px 24px 10px 22px;
+  box-shadow: 7px 8px 0 var(--paramo);
+}
+.recorte-calmo {
+  position: relative;
+  background-color: #fffdf8;
+  border: 2px solid var(--paramo);
+  border-radius: 16px 10px 16px 12px;
+  box-shadow: 3px 4px 0 rgba(45, 80, 22, 0.85);
+}
+
+/* Calcomanía: borde blanco grueso, un poco torcida */
+.sticker {
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 0 rgba(45, 80, 22, 0.25), 0 4px 10px rgba(45, 80, 22, 0.12);
+  transform: rotate(var(--giro, -4deg));
+}
+
+/* Pestañas de cuaderno */
+.pestana {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem 0.8rem;
+  margin-bottom: -10px;
+  border: 2.5px solid var(--paramo);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--paramo);
+  background: #fbeed2;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+}
+.pestana:hover { transform: translateY(-3px); }
+@media (max-width: 639px) {
+  .pestana { font-size: 14px; padding: 0.5rem 0.7rem 0.75rem; white-space: nowrap; }
+}
+.pestana[aria-current="page"], .pestana[aria-pressed="true"] {
+  z-index: 2;
+  background: #fffdf8;
+  padding-bottom: 1rem;
+  transform: none;
+}
+.pestana-azul { background: #e4eef6; }
+.pestana-verde { background: #e6efe6; }
+.pestana-cobre { background: #f6e3d2; }
+
+/* Cinta adhesiva en las dos esquinas */
+.cinta-esquinas::before, .cinta-esquinas::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 64px;
+  height: 20px;
+  background: rgba(233, 196, 106, 0.6);
+  border-left: 1px dashed rgba(120, 90, 50, 0.2);
+  border-right: 1px dashed rgba(120, 90, 50, 0.2);
+  z-index: 3;
+}
+.cinta-esquinas::before { left: -14px; transform: rotate(-32deg); }
+.cinta-esquinas::after { right: -14px; transform: rotate(32deg); }
+
+@keyframes rebote-entrada {
+  0% { opacity: 0; transform: translateY(18px) scale(0.92) rotate(var(--giro, 0deg)); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(var(--giro, 0deg)); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--giro, 0deg)); }
+}
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(var(--giro, 0deg)); }
+  50% { transform: translateY(-8px) rotate(calc(var(--giro, 0deg) + 4deg)); }
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes menear {
+  0%, 100% { transform: rotate(var(--giro, -4deg)); }
+  30% { transform: rotate(calc(var(--giro, -4deg) + 8deg)) scale(1.08); }
+  60% { transform: rotate(calc(var(--giro, -4deg) - 5deg)); }
+}
+.entra-rebotando { animation: rebote-entrada 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: var(--retraso, 0ms); }
+.flota { animation: flotar 5s ease-in-out infinite; animation-delay: var(--retraso, 0ms); }
+.gira-lento { animation: girar 18s linear infinite; }
+.group:hover .menea, .menea:hover { animation: menear 0.6s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
