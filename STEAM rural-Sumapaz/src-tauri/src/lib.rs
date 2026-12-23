@@ -3,7 +3,6 @@ mod p2p;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
-    .runtime(tauri_runtime_wry::Wry::default())
     .invoke_handler(tauri::generate_handler![
       p2p::get_local_ip,
       p2p::start_p2p_host,
