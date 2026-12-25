@@ -1,6 +1,9 @@
 // Cifrado AES-256-GCM con clave derivada por PBKDF2, para respaldos y sincronización en red.
 
 const ITERACIONES = 210_000
+// Un archivo o equipo ajeno no puede pedir un número de iteraciones que congele la app.
+const MIN_ITERACIONES = 100_000
+const MAX_ITERACIONES = 2_000_000
 const FORMATO = 'steam-rural-cifrado'
 
 type Sobre = {
@@ -67,6 +70,13 @@ export function esSobreCifrado(valor: any): boolean {
 /** Lanza un Error si la clave es incorrecta o el contenido fue alterado. */
 export async function descifrarSobre(sobre: Sobre, secreto: string): Promise<string> {
   try {
+    if (
+      !Number.isInteger(sobre.iteraciones) ||
+      sobre.iteraciones < MIN_ITERACIONES ||
+      sobre.iteraciones > MAX_ITERACIONES
+    ) {
+      throw new Error('Iteraciones fuera de rango')
+    }
     const clave = await derivarClave(secreto, desdeBase64(sobre.sal), sobre.iteraciones)
     const plano = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: desdeBase64(sobre.iv) },
