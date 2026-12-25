@@ -1,14 +1,15 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { CircleAlert, CircleCheck } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
-const alertVariants = cva('w-full rounded-2xl border px-4 py-3 text-[13px] [&>svg]:mr-2 [&>svg]:inline [&>svg]:size-4', {
+const alertVariants = cva('flex w-full items-start gap-2.5 rounded-2xl border-2 px-4 py-3 text-[14px] leading-snug [&>svg]:mt-0.5 [&>svg]:size-[18px] [&>svg]:shrink-0', {
   variants: {
     variant: {
       default: 'border-border bg-mist text-ink',
-      destructive: 'border-ausente/15 bg-ausente-suave text-ausente',
-      success: 'border-moss/20 bg-mist text-paramo',
+      destructive: 'border-ausente/30 bg-ausente-suave font-semibold text-ausente',
+      success: 'border-presente/30 bg-presente-suave font-semibold text-paramo',
     },
   },
   defaultVariants: {
@@ -16,8 +17,14 @@ const alertVariants = cva('w-full rounded-2xl border px-4 py-3 text-[13px] [&>sv
   },
 })
 
-function Alert({ className, variant, ...props }: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
-  return <div data-slot="alert" role="alert" className={cn(alertVariants({ variant }), className)} {...props} />
+function Alert({ className, variant, children, ...props }: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
+  const Icono = variant === 'destructive' ? CircleAlert : variant === 'success' ? CircleCheck : null
+  return (
+    <div data-slot="alert" role="alert" className={cn(alertVariants({ variant }), className)} {...props}>
+      {Icono && <Icono aria-hidden="true" />}
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  )
 }
 
 export { Alert }

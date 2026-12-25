@@ -297,7 +297,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
               <h2 className="font-display font-extrabold text-[19px] text-ink leading-tight">
                 Llamar a Lista — Curso {curso}
               </h2>
-              <p className="text-[12px] text-tierra">
+              <p className="text-[13px] text-tierra">
                 Control de asistencia diaria y exportación a Excel
               </p>
             </div>
@@ -305,7 +305,8 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white hover:bg-mist border border-border flex items-center justify-center text-tierra hover:text-ink font-bold text-sm transition"
+            aria-label="Cerrar"
+            className="size-11 shrink-0 rounded-full bg-white hover:bg-mist border border-border flex items-center justify-center text-tierra hover:text-ink font-bold text-sm transition"
           >
             <X className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
           </button>
@@ -315,7 +316,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
           <div className="flex gap-2">
             <button
               onClick={() => setTab('pasar_lista')}
-              className={`px-4 py-2 font-bold text-xs rounded-t-xl transition border-b-2 ${
+              className={`min-h-11 px-4 py-2 font-bold text-sm rounded-t-xl transition border-b-2 ${
                 tab === 'pasar_lista'
                   ? 'border-paramo text-paramo bg-mist/40'
                   : 'border-transparent text-tierra hover:text-ink'
@@ -325,7 +326,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
             </button>
             <button
               onClick={() => setTab('exportar')}
-              className={`px-4 py-2 font-bold text-xs rounded-t-xl transition border-b-2 ${
+              className={`min-h-11 px-4 py-2 font-bold text-sm rounded-t-xl transition border-b-2 ${
                 tab === 'exportar'
                   ? 'border-terracota text-terracota bg-tarde-suave/50'
                   : 'border-transparent text-tierra hover:text-ink'
@@ -336,7 +337,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
           </div>
 
           {mensaje && (
-            <span className="text-[12px] font-bold text-paramo bg-mist px-3 py-1 rounded-full animate-bounce">
+            <span className="text-[13px] font-bold text-paramo bg-mist px-3 py-1 rounded-full ">
               {mensaje}
             </span>
           )}
@@ -357,7 +358,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
 
                   {fechasDisponibles.length > 0 && (
                     <div className="flex items-center gap-1.5 ml-2">
-                      <span className="text-[11px] text-tierra">Días guardados:</span>
+                      <span className="text-[13px] text-tierra">Días guardados:</span>
                       <NativeSelect
                         value={fechasDisponibles.includes(fechaSeleccionada) ? fechaSeleccionada : ''}
                         onChange={(e) => {
@@ -376,17 +377,18 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold text-tierra mr-1">Rápido:</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[13px] font-bold text-tierra mr-1">Rápido:</span>
                   <button
                     onClick={() => marcarTodos('presente')}
-                    className="px-3 py-1 rounded-full bg-presente-suave text-presente hover:bg-presente/15 text-xs font-bold border border-presente/30 transition"
+                    className="min-h-9 px-3 py-1 rounded-full whitespace-nowrap bg-presente-suave text-presente hover:bg-presente/15 text-sm font-bold border border-presente/30 transition"
                   >
                     Todos Presentes
                   </button>
                   <Button
                     variant="destructive"
                     size="sm"
+                    className="whitespace-nowrap"
                     onClick={() => marcarTodos('ausente')}
                   >
                     Todos Ausentes
@@ -396,7 +398,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
 
               <div className="grid grid-cols-3 gap-3 mb-4 text-center">
                 <div className="bg-presente-suave border border-presente/30 rounded-xl p-2.5">
-                  <span className="text-[11px] font-bold text-presente block">
+                  <span className="text-[13px] font-bold text-presente block">
                     Presentes
                   </span>
                   <span className="text-xl font-extrabold text-presente">
@@ -404,7 +406,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                   </span>
                 </div>
                 <div className="bg-ausente-suave border border-ausente/30 rounded-xl p-2.5">
-                  <span className="text-[11px] font-bold text-ausente block">
+                  <span className="text-[13px] font-bold text-ausente block">
                     Faltas
                   </span>
                   <span className="text-xl font-extrabold text-ausente">
@@ -412,7 +414,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                   </span>
                 </div>
                 <div className="bg-tarde-suave border border-tarde/30 rounded-xl p-2.5">
-                  <span className="text-[11px] font-bold text-tarde block">
+                  <span className="text-[13px] font-bold text-tarde block">
                     Excusas
                   </span>
                   <span className="text-xl font-extrabold text-tarde">
@@ -448,7 +450,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                           <p className="font-bold text-[14px] text-ink leading-tight">
                             {est.nombre}
                           </p>
-                          <p className="text-[11px] text-tierra font-semibold">
+                          <p className="text-[13px] text-tierra font-semibold">
                             Curso {curso}
                           </p>
                         </div>
@@ -541,7 +543,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                       className="hidden"
                     />
                     <span className="font-bold text-xs text-ink">Día actual</span>
-                    <span className="text-[11px] text-tierra">{fechaSeleccionada}</span>
+                    <span className="text-[13px] text-tierra">{fechaSeleccionada}</span>
                   </label>
 
                   <label
@@ -559,7 +561,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                       className="hidden"
                     />
                     <span className="font-bold text-xs text-ink">Rango de fechas</span>
-                    <span className="text-[11px] text-tierra">Elegir desde y hasta</span>
+                    <span className="text-[13px] text-tierra">Elegir desde y hasta</span>
                   </label>
 
                   <label
@@ -577,14 +579,14 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                       className="hidden"
                     />
                     <span className="font-bold text-xs text-ink">Todo el historial</span>
-                    <span className="text-[11px] text-tierra">Todas las fechas</span>
+                    <span className="text-[13px] text-tierra">Todas las fechas</span>
                   </label>
                 </div>
 
                 {modoExportar === 'rango' && (
                   <div className="bg-white border border-border rounded-xl p-4 flex items-center justify-center gap-3 flex-wrap">
                     <div className="text-left">
-                      <label className="text-[11px] font-bold text-tierra block mb-1">
+                      <label className="text-[13px] font-bold text-tierra block mb-1">
                         Desde:
                       </label>
                       <Input
@@ -596,7 +598,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
                     </div>
                     <span className="text-tierra font-bold mt-4">→</span>
                     <div className="text-left">
-                      <label className="text-[11px] font-bold text-tierra block mb-1">
+                      <label className="text-[13px] font-bold text-tierra block mb-1">
                         Hasta:
                       </label>
                       <Input
@@ -627,7 +629,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
         <div className="px-6 py-3.5 border-t border-border bg-paper flex items-center justify-between">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-full border border-border text-xs font-semibold text-tierra hover:bg-white transition"
+            className="min-h-11 px-5 py-2 rounded-full border border-border text-sm font-semibold text-tierra hover:bg-white transition"
           >
             Cerrar
           </button>

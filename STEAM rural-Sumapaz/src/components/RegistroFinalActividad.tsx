@@ -57,7 +57,7 @@ export function RegistroFinalActividad({ actividadId, totalPasos }: { actividadI
       <p className="text-[13px] text-tierra mb-2">¿Cómo te sientes al terminar?</p>
       <EmotionPicker value={emocion} onSelect={setEmocion} />
       {estudiantes.length === 0 ? (
-        <p className="text-[12px] text-tierra mt-3">Pídele a tu profe que te agregue para guardar tu registro.</p>
+        <p className="text-[13px] text-tierra mt-3">Pídele a tu profe que te agregue para guardar tu registro.</p>
       ) : (
         <div className="flex flex-col sm:flex-row gap-2 justify-center mt-3">
           <NativeSelect
@@ -78,7 +78,7 @@ export function RegistroFinalActividad({ actividadId, totalPasos }: { actividadI
         </div>
       )}
       {estado === 'error' && (
-        <p className="text-[12px] text-ausente mt-2">No se pudo guardar. Avísale a tu profe.</p>
+        <p className="text-[13px] text-ausente mt-2">No se pudo guardar. Avísale a tu profe.</p>
       )}
     </div>
   )

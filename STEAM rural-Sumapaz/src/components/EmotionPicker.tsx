@@ -10,7 +10,7 @@ const EMOJIS = [
 
 export function EmotionPicker({ value, onSelect }: { value?: string; onSelect: (id: string) => void }) {
   return (
-    <div role="radiogroup" aria-label="Selecciona cómo te sientes" className="flex gap-2 sm:gap-3 justify-center flex-wrap py-2 px-1 overflow-visible">
+    <div role="radiogroup" aria-label="Selecciona cómo te sientes" className="grid grid-cols-5 gap-1 sm:flex sm:gap-3 sm:justify-center py-2 overflow-visible">
       {EMOJIS.map((e) => {
         const selected = value === e.id
         return (
@@ -27,7 +27,7 @@ export function EmotionPicker({ value, onSelect }: { value?: string; onSelect: (
               }
             }}
             className={cn(
-              'group flex flex-col items-center gap-1.5 p-2 rounded-2xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-terracota focus-visible:outline-none',
+              'group flex min-w-0 flex-col items-center gap-1.5 px-0.5 py-2 sm:px-2 rounded-2xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-terracota focus-visible:outline-none',
               selected ? 'bg-mist scale-105' : 'hover:bg-white/60'
             )}
           >
@@ -40,7 +40,7 @@ export function EmotionPicker({ value, onSelect }: { value?: string; onSelect: (
             >
               {e.emoji}
             </span>
-            <span className={cn('text-[12px] font-semibold', selected ? 'text-paramo' : 'text-tierra')}>{e.label}</span>
+            <span className={cn('text-[13px] font-semibold', selected ? 'text-paramo' : 'text-tierra')}>{e.label}</span>
           </button>
         )
       })}

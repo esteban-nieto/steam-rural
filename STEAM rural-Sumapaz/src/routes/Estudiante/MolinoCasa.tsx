@@ -128,7 +128,7 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
           <Badge variant="accent" className="sticker inline-flex text-[15px]">
             Paso {cp.id} de {total}
           </Badge>
-          <span className="text-[12px] font-medium text-tierra tabular-nums">
+          <span className="text-[13px] font-medium text-tierra tabular-nums">
             {formatTime(cp.start)} a {formatTime(cp.end)}
           </span>
         </div>
@@ -205,7 +205,7 @@ export function MolinoCasa({ onBack }: { onBack: () => void }) {
         </Card>
       )}
 
-      <p className="text-center text-[12px] text-tierra mt-4">Video se pausa automáticamente al final del paso. Usa Reproducir para verlo de nuevo.</p>
+      <p className="text-center text-[13px] text-tierra mt-4">Video se pausa automáticamente al final del paso. Usa Reproducir para verlo de nuevo.</p>
     </Layout>
   )
 }

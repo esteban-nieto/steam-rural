@@ -97,7 +97,7 @@ export function OrigamiDetalle({ onBack }: { onBack: () => void }) {
         </Card>
       )}
 
-      <p className="text-center text-[12px] text-tierra mt-4">Tip del profe: marca cada paso solo cuando tu doblez quede bien definido.</p>
+      <p className="text-center text-[13px] text-tierra mt-4">Tip del profe: marca cada paso solo cuando tu doblez quede bien definido.</p>
     </Layout>
   )
 }
