@@ -81,8 +81,8 @@ export function HistoriaPueblo({ onBack }: { onBack: () => void }) {
             {loading && (
               <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
                 <div className="w-10 h-10 border-3 border-white/20 border-t-white rounded-full animate-spin" style={{ borderWidth: '3px' }} />
-                <p className="text-white text-[12px] font-semibold tracking-wide">Cargando historia...</p>
-                <p className="text-white/60 text-[11px]">Se habilitará Reproducir al terminar</p>
+                <p className="text-white text-[13px] font-semibold tracking-wide">Cargando historia...</p>
+                <p className="text-white/60 text-[13px]">Se habilitará Reproducir al terminar</p>
               </div>
             )}
             {!loading && !isPlaying && canPlay && (
@@ -115,7 +115,7 @@ export function HistoriaPueblo({ onBack }: { onBack: () => void }) {
             </Button>
           </div>
 
-          {!canPlay && <p className="text-center text-[12px] text-tierra mt-2">El video se está descargando para reproducirse sin cortes offline.</p>}
+          {!canPlay && <p className="text-center text-[13px] text-tierra mt-2">El video se está descargando para reproducirse sin cortes offline.</p>}
         </div>
       </Card>
     </Layout>

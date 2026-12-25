@@ -169,14 +169,15 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               <h3 className="font-display font-bold text-ink text-base">
                 Sincronización en el Aula (P2P)
               </h3>
-              <p className="text-[12px] text-tierra">
+              <p className="text-[13px] text-tierra">
                 Pasa tus cursos, notas y actividades a otro computador sin internet
               </p>
             </div>
           </div>
           <button
             onClick={handleCerrar}
-            className="w-8 h-8 rounded-full bg-paper hover:bg-mist text-tierra hover:text-ink flex items-center justify-center font-bold"
+            aria-label="Cerrar"
+            className="size-11 shrink-0 rounded-full bg-paper hover:bg-mist text-tierra hover:text-ink flex items-center justify-center font-bold"
           >
             <X className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" />
           </button>
@@ -185,7 +186,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
         <div className="flex border-b border-border bg-paper/50">
           <button
             onClick={() => setTab('emitir')}
-            className={`flex-1 py-2.5 text-xs font-bold transition border-b-2 ${
+            className={`flex-1 min-h-11 px-2 py-2.5 text-sm font-bold transition border-b-2 ${
               tab === 'emitir'
                 ? 'border-paramo text-paramo bg-white'
                 : 'border-transparent text-tierra hover:text-ink'
@@ -195,7 +196,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
           </button>
           <button
             onClick={() => setTab('recibir')}
-            className={`flex-1 py-2.5 text-xs font-bold transition border-b-2 ${
+            className={`flex-1 min-h-11 px-2 py-2.5 text-sm font-bold transition border-b-2 ${
               tab === 'recibir'
                 ? 'border-terracota text-terracota bg-white'
                 : 'border-transparent text-tierra hover:text-ink'
@@ -205,7 +206,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
           </button>
           <button
             onClick={() => setTab('archivo')}
-            className={`flex-1 py-2.5 text-xs font-bold transition border-b-2 ${
+            className={`flex-1 min-h-11 px-2 py-2.5 text-sm font-bold transition border-b-2 ${
               tab === 'archivo'
                 ? 'border-clay text-clay bg-white'
                 : 'border-transparent text-tierra hover:text-ink'
@@ -231,7 +232,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   <h4 className="font-display font-bold text-ink text-sm">
                     Preparar emisión de datos
                   </h4>
-                  <p className="text-[12px] text-tierra">
+                  <p className="text-[13px] text-tierra">
                     Se generará un PIN de seguridad temporal para conectar el otro equipo.
                   </p>
                   <Button
@@ -244,13 +245,13 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                 </div>
               ) : (
                 <div className="bg-presente-suave border-2 border-presente/30 p-5 rounded-2xl space-y-4 text-center">
-                  <div className="inline-block bg-presente text-white text-[11px] font-bold px-3 py-1 rounded-full animate-pulse">
+                  <div className="inline-block bg-presente text-white text-[13px] font-bold px-3 py-1 rounded-full animate-pulse">
                     ● Transmitiendo en la red local
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 bg-white p-4 rounded-xl border border-presente/30">
                     <div>
-                      <span className="block text-[11px] font-bold text-tierra">
+                      <span className="block text-[13px] font-bold text-tierra">
                         Dirección IP Local
                       </span>
                       <span className="font-mono text-base font-bold text-ink">
@@ -258,7 +259,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[11px] font-bold text-tierra">
+                      <span className="block text-[13px] font-bold text-tierra">
                         PIN de Seguridad
                       </span>
                       <span className="font-mono text-base font-black text-paramo break-all">
@@ -299,7 +300,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               </p>
 
               <div>
-                <label className="block text-[11px] font-bold text-tierra mb-1">
+                <label className="block text-[13px] font-bold text-tierra mb-1">
                   Dirección IP del equipo emisor *
                 </label>
                 <Input
@@ -313,7 +314,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-tierra mb-1">
+                <label className="block text-[13px] font-bold text-tierra mb-1">
                   Código de 12 caracteres *
                 </label>
                 <Input
@@ -358,7 +359,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
               </p>
 
               <div>
-                <label className="block text-[11px] font-bold text-tierra mb-1">
+                <label className="block text-[13px] font-bold text-tierra mb-1">
                   Clave del respaldo *
                 </label>
                 <Input
@@ -369,7 +370,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   autoComplete="off"
                   className="w-full"
 />
-                <p className="text-[11px] text-tierra mt-1">
+                <p className="text-[13px] text-tierra mt-1">
                   El archivo se guarda cifrado. Si olvidas la clave, no se puede recuperar.
                 </p>
               </div>
@@ -379,7 +380,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   <div>
                     <span className="text-2xl block mb-1"><Save className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                     <h5 className="font-display font-bold text-xs text-ink">Exportar a archivo</h5>
-                    <p className="text-[11px] text-tierra mt-1">
+                    <p className="text-[13px] text-tierra mt-1">
                       Crea un archivo .json con tus estudiantes, notas y actividades.
                     </p>
                   </div>
@@ -397,7 +398,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
                   <div>
                     <span className="text-2xl block mb-1"><FolderOpen className="inline-block w-[1em] h-[1em] align-[-0.125em]" aria-hidden="true" /></span>
                     <h5 className="font-display font-bold text-xs text-ink">Importar de archivo</h5>
-                    <p className="text-[11px] text-tierra mt-1">
+                    <p className="text-[13px] text-tierra mt-1">
                       Carga un archivo .json desde tu memoria USB o disco.
                     </p>
                   </div>
@@ -426,7 +427,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
           )}
         </div>
 
-        <div className="bg-paper p-4 border-t border-border flex items-center justify-between text-[11px] text-tierra">
+        <div className="bg-paper p-4 border-t border-border flex items-center justify-between text-[13px] text-tierra">
           <span>Modo {isDesktop ? 'Escritorio (Nativo)' : 'Web (Simulador)'}</span>
           <Button
             variant="link"

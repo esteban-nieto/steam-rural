@@ -91,7 +91,7 @@ export function Registro({ onSuccess, onIrALogin }: { onSuccess: () => void; onI
             <Input id="registro-confirmacion" type="password" value={confirmacion} onChange={(e) => setConfirmacion(e.target.value)} required autoComplete="new-password" />
           </div>
 
-          <p className="text-[12px] text-tierra">Guarda bien tu PIN: por ahora no se puede recuperar.</p>
+          <p className="text-[13px] text-tierra">Guarda bien tu PIN: por ahora no se puede recuperar.</p>
 
           {error && <Alert variant="destructive">{error}</Alert>}
 
