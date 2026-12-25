@@ -32,6 +32,17 @@ export async function verificarPin(profesor: Profesor, pin: string): Promise<boo
   return profesor.pin === pin
 }
 
+/**
+ * Devuelve el PIN que coincide con el perfil, o null. El registro guarda el PIN tal cual
+ * se escribió y el ingreso antes lo comparaba sin espacios en los extremos: valen ambos.
+ */
+export async function pinQueCoincide(profesor: Profesor, escrito: string): Promise<string | null> {
+  if (await verificarPin(profesor, escrito)) return escrito
+  const recortado = escrito.trim()
+  if (recortado !== escrito && (await verificarPin(profesor, recortado))) return recortado
+  return null
+}
+
 /** Copia del perfil sin datos de acceso, para mantener en memoria durante la sesión. */
 export function sinCredenciales(profesor: Profesor): Profesor {
   const { pin: _pin, pinHash: _hash, pinSalt: _sal, ...publico } = profesor
