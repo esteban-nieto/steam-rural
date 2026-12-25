@@ -40,6 +40,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { fechaLocal, leerFecha } from '@/lib/fecha'
+import { escaparHtml } from '@/lib/html'
 
 type ActividadLista = { id: string; label: string; pasos: number; esDinamica?: boolean; esPropia?: boolean }
 
@@ -529,12 +530,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     } else {
       parsedObs = obsMap || {}
     }
-    const esc = (v: unknown) =>
-      String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
+    const esc = escaparHtml
     const NIVELES: Record<number, string> = {
       1: 'En inicio',
       2: 'En desarrollo',
@@ -686,7 +682,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Rúbricas STEAM Grupo ${curso} — PRE y POST (${totalRubricasEncontradas} evaluaciones)</title>
+<title>Rúbricas STEAM Grupo ${escaparHtml(curso)} — PRE y POST (${totalRubricasEncontradas} evaluaciones)</title>
 <style>
   :root { --ink:#2D5016; --paper:#FDF8F0; --line:#E4D9C8; }
   * { box-sizing:border-box; }
@@ -730,7 +726,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <body>
   <div class="banner-grupo">
     <div>
-      <h2 style="margin:0 0 4px; font-size:20px; color:#2D5016;">Compilado de Rúbricas STEAM — Grupo ${curso}</h2>
+      <h2 style="margin:0 0 4px; font-size:20px; color:#2D5016;">Compilado de Rúbricas STEAM — Grupo ${escaparHtml(curso)}</h2>
       <p style="margin:0; font-size:13px; color:#666;">Incluye evaluaciones PRE y POST evaluadas (${totalRubricasEncontradas} rúbricas en total)</p>
     </div>
     <button onclick="window.print()" style="background:#2D5016; color:#fff; border:none; padding:10px 18px; border-radius:999px; font-weight:bold; cursor:pointer; font-size:13px;">Imprimir / Guardar como PDF</button>
@@ -772,7 +768,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Rúbrica STEAM Molino — ${tipoLabel} — ${estNombre}</title>
+<title>Rúbrica STEAM Molino — ${escaparHtml(tipoLabel)} — ${escaparHtml(estNombre)}</title>
 <style>
   :root { --ink:#2D5016; --paper:#FDF8F0; --line:#E4D9C8; }
   * { box-sizing:border-box; }
