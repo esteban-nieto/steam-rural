@@ -39,6 +39,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { fechaLocal, leerFecha } from '@/lib/fecha'
+import { escaparHtml } from '@/lib/html'
 
 type ActividadLista = { id: string; label: string; pasos: number; esDinamica?: boolean; esPropia?: boolean }
 
@@ -426,7 +428,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     obs: Record<string, string>
   ) => {
     if (!seleccionado) return
-    const fechaDia = new Date().toISOString().split('T')[0]
+    const fechaDia = fechaLocal()
     const actId = tipo === 'post' ? 'molino-casa-post' : 'molino-casa'
     const evId = generarEvaluacionId(seleccionado.id, fechaDia, actId)
     const evLocal: any = {
@@ -528,12 +530,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     } else {
       parsedObs = obsMap || {}
     }
-    const esc = (v: unknown) =>
-      String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
+    const esc = escaparHtml
     const NIVELES: Record<number, string> = {
       1: 'En inicio',
       2: 'En desarrollo',
@@ -685,7 +682,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Rúbricas STEAM Grupo ${curso} — PRE y POST (${totalRubricasEncontradas} evaluaciones)</title>
+<title>Rúbricas STEAM Grupo ${escaparHtml(curso)} — PRE y POST (${totalRubricasEncontradas} evaluaciones)</title>
 <style>
   :root { --ink:#2D5016; --paper:#FDF8F0; --line:#E4D9C8; }
   * { box-sizing:border-box; }
@@ -729,7 +726,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <body>
   <div class="banner-grupo">
     <div>
-      <h2 style="margin:0 0 4px; font-size:20px; color:#2D5016;">Compilado de Rúbricas STEAM — Grupo ${curso}</h2>
+      <h2 style="margin:0 0 4px; font-size:20px; color:#2D5016;">Compilado de Rúbricas STEAM — Grupo ${escaparHtml(curso)}</h2>
       <p style="margin:0; font-size:13px; color:#666;">Incluye evaluaciones PRE y POST evaluadas (${totalRubricasEncontradas} rúbricas en total)</p>
     </div>
     <button onclick="window.print()" style="background:#2D5016; color:#fff; border:none; padding:10px 18px; border-radius:999px; font-weight:bold; cursor:pointer; font-size:13px;">Imprimir / Guardar como PDF</button>
@@ -738,7 +735,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 </body>
 </html>`
 
-      const fechaHoy = new Date().toISOString().split('T')[0]
+      const fechaHoy = fechaLocal()
       const filename = `rubricas_grupo_${curso}_PRE_POST_${fechaHoy}.html`
       descargarArchivoHtml(htmlCompleto, filename)
     } catch (err) {
@@ -771,7 +768,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Rúbrica STEAM Molino — ${tipoLabel} — ${estNombre}</title>
+<title>Rúbrica STEAM Molino — ${escaparHtml(tipoLabel)} — ${escaparHtml(estNombre)}</title>
 <style>
   :root { --ink:#2D5016; --paper:#FDF8F0; --line:#E4D9C8; }
   * { box-sizing:border-box; }
@@ -873,7 +870,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
       estado: pasoHasta === totalPasos ? 'completado' : pasoHasta > 0 ? 'en_progreso' : 'pendiente',
       pasos_completados: pasosArr, emocion_inicio: emocionInicio || '', emocion_fin: emocionFin || null, fecha: new Date().toISOString(),
     }
-    const fechaDia = new Date().toISOString().split('T')[0]
+    const fechaDia = fechaLocal()
     try {
       await db.open().catch(() => {})
       await guardarProgresoLocal(progreso)
@@ -1183,24 +1180,24 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     {(() => {
                       const porActividadDia = new Map<string, any>()
                       ;[...historial, ...historialEval].forEach((h: any) => {
-                        const d = new Date(h.fecha || h.created_at)
+                        const d = leerFecha(h.fecha || h.created_at)
                         const fechaKey = d.toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
                         const isEval = !!h.criterios
                         const key = `${fechaKey}|${isEval ? 'eval' : 'prog'}|${h.actividad_id || 'origami-conejo'}`
-                        if (!porActividadDia.has(key) || new Date(h.fecha || h.created_at) > new Date(porActividadDia.get(key).fecha || porActividadDia.get(key).created_at)) {
+                        if (!porActividadDia.has(key) || leerFecha(h.fecha || h.created_at) > leerFecha(porActividadDia.get(key).fecha || porActividadDia.get(key).created_at)) {
                           porActividadDia.set(key, h)
                         }
                       })
                       const porDia = new Map<string, any[]>()
                       Array.from(porActividadDia.values()).forEach((h: any) => {
-                        const k = new Date(h.fecha || h.created_at).toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
+                        const k = leerFecha(h.fecha || h.created_at).toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
                         if (!porDia.has(k)) porDia.set(k, [])
                         porDia.get(k)!.push(h)
                       })
                       return Array.from(porDia.entries())
                         .sort((a,b) => {
-                          const da = new Date(a[1][0].fecha || a[1][0].created_at).getTime()
-                          const db = new Date(b[1][0].fecha || b[1][0].created_at).getTime()
+                          const da = leerFecha(a[1][0].fecha || a[1][0].created_at).getTime()
+                          const db = leerFecha(b[1][0].fecha || b[1][0].created_at).getTime()
                           return db - da
                         })
                         .map(([fecha, items]: any) => {
@@ -1357,7 +1354,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </span>
                 </p>
                 <p className="text-[11px] text-tierra">
-                  {new Date(diaRubrica.fecha || diaRubrica.created_at).toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric'})} · {Object.keys(diaRubrica.criterios||{}).length}/15 ítems evaluados
+                  {leerFecha(diaRubrica.fecha || diaRubrica.created_at).toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric'})} · {Object.keys(diaRubrica.criterios||{}).length}/15 ítems evaluados
                 </p>
               </div>
               <div className="flex gap-2">
@@ -1478,7 +1475,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       tipoRubrica.toUpperCase(),
                       criterios,
                       observaciones,
-                      new Date().toISOString().split('T')[0]
+                      fechaLocal()
                     )
                   }}
                 >

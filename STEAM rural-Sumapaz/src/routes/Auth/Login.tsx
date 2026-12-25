@@ -11,9 +11,9 @@ import {
   crearCredencial,
   esperaLogin,
   limpiarFallosLogin,
+  pinQueCoincide,
   registrarFalloLogin,
   sinCredenciales,
-  verificarPin,
 } from '../../services/auth'
 import { useAppStore } from '../../stores/app.store'
 
@@ -60,7 +60,8 @@ export function Login({ onSuccess, onRegistrar }: { onSuccess: () => void; onReg
         setError(claveCorta)
         return
       }
-      if (tieneClave && !(await verificarPin(profesor, inputPin))) {
+      const pinCorrecto = tieneClave ? await pinQueCoincide(profesor, pin) : inputPin
+      if (pinCorrecto === null) {
         registrarFalloLogin()
         setError('La contraseña o PIN ingresado es incorrecto.')
         return
@@ -70,7 +71,7 @@ export function Login({ onSuccess, onRegistrar }: { onSuccess: () => void; onReg
       // Perfiles antiguos: el PIN en texto plano se reemplaza por su hash.
       if (!profesor.pinHash) {
         const { pin: _antiguo, ...resto } = profesor
-        await guardarProfesorLocal({ ...resto, ...(await crearCredencial(inputPin)) })
+        await guardarProfesorLocal({ ...resto, ...(await crearCredencial(pinCorrecto)) })
       }
 
       await adoptarDatosSinDueno(profesor.id)

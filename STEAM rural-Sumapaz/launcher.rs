@@ -28,8 +28,18 @@ fn show_error(message: &str) {
     }
 }
 
+// Ruta completa: con solo "reg", Windows busca primero en la carpeta del lanzador,
+// y esa carpeta se copia entre equipos por USB.
+fn reg_exe() -> PathBuf {
+    std::env::var_os("SystemRoot")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(r"C:\Windows"))
+        .join("System32")
+        .join("reg.exe")
+}
+
 fn installed_app() -> Option<PathBuf> {
-    let output = Command::new("reg")
+    let output = Command::new(reg_exe())
         .args([
             "query",
             r"HKCU\Software\edu\steam-rural",

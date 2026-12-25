@@ -2,12 +2,14 @@ use std::io::{Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpListener, TcpStream, UdpSocket};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 static RUNNING: AtomicBool = AtomicBool::new(false);
 
 const P2P_PORT: u16 = 4545;
 const MAX_REQUEST_BYTES: usize = 4096;
+const TIEMPO_PETICION: Duration = Duration::from_secs(5);
+const MAX_RESPONSE_BYTES: u64 = 512 * 1024 * 1024;
 /// Tras este número de intentos fallidos el emisor se apaga y hay que generar un código nuevo.
 const MAX_FAILED_ATTEMPTS: u32 = 5;
 
@@ -28,10 +30,16 @@ fn pin_valido(request: &str, expected: &str) -> bool {
 }
 
 /// Lee las cabeceras de la petición, aunque lleguen en varios paquetes.
-fn leer_peticion(stream: &mut TcpStream) -> Option<String> {
+/// El plazo es para toda la petición: un cliente que envía byte a byte no retiene al emisor.
+fn leer_peticion(stream: &mut TcpStream, plazo: Duration) -> Option<String> {
+    let limite = Instant::now() + plazo;
     let mut peticion = Vec::new();
     let mut buffer = [0u8; 1024];
     while peticion.len() < MAX_REQUEST_BYTES {
+        let restante = limite
+            .checked_duration_since(Instant::now())
+            .filter(|d| !d.is_zero())?;
+        stream.set_read_timeout(Some(restante)).ok()?;
         let leidos = stream.read(&mut buffer).ok()?;
         if leidos == 0 {
             break;
@@ -149,10 +157,9 @@ pub fn start_p2p_host(pin: String, json_data: String) -> Result<String, String> 
                     if stream.set_nonblocking(false).is_err() {
                         continue;
                     }
-                    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
                     let _ = stream.set_write_timeout(Some(Duration::from_secs(10)));
 
-                    if let Some(peticion) = leer_peticion(&mut stream) {
+                    if let Some(peticion) = leer_peticion(&mut stream, TIEMPO_PETICION) {
                         if pin_valido(&peticion, &expected_pin) {
                             intentos_fallidos = 0;
                             let payload_bytes = json_data.as_bytes();
@@ -227,10 +234,19 @@ pub fn receive_p2p_data(target_ip: String, pin: String) -> Result<String, String
         .map_err(|e| format!("Error enviando solicitud: {}", e))?;
     stream.flush().map_err(|e| e.to_string())?;
 
+    leer_respuesta(&mut stream, MAX_RESPONSE_BYTES)
+}
+
+/// Lee la respuesta completa sin pasar del límite, para que otro equipo no agote la memoria.
+fn leer_respuesta(stream: &mut impl Read, limite: u64) -> Result<String, String> {
     let mut response_bytes = Vec::new();
     stream
+        .take(limite + 1)
         .read_to_end(&mut response_bytes)
         .map_err(|e| format!("Error leyendo respuesta: {}", e))?;
+    if response_bytes.len() as u64 > limite {
+        return Err("El equipo emisor envió más datos de los permitidos.".to_string());
+    }
 
     interpretar_respuesta(&response_bytes)
 }
@@ -278,6 +294,60 @@ mod tests {
         assert!(interpretar_respuesta(b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\n{}").is_err());
         assert!(interpretar_respuesta(b"HTTP/1.1 403 FORBIDDEN\r\n\r\nx").is_err());
         assert!(interpretar_respuesta(b"").is_err());
+    }
+
+    #[test]
+    fn plazo_cubre_toda_la_peticion() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let destino = listener.local_addr().unwrap();
+        let goteo = thread::spawn(move || {
+            let mut s = TcpStream::connect(destino).unwrap();
+            for _ in 0..30 {
+                if s.write_all(b"G").is_err() {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(50));
+            }
+        });
+        let (mut stream, _) = listener.accept().unwrap();
+        let inicio = Instant::now();
+        assert!(leer_peticion(&mut stream, Duration::from_millis(300)).is_none());
+        assert!(inicio.elapsed() < Duration::from_millis(1000));
+        drop(stream);
+        goteo.join().unwrap();
+    }
+
+    #[test]
+    fn peticion_sin_fin_de_cabeceras_se_descarta() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let destino = listener.local_addr().unwrap();
+        let cliente = thread::spawn(move || {
+            let mut s = TcpStream::connect(destino).unwrap();
+            let _ = s.write_all(&vec![b'a'; MAX_REQUEST_BYTES + 10]);
+        });
+        let (mut stream, _) = listener.accept().unwrap();
+        assert!(leer_peticion(&mut stream, Duration::from_secs(2)).is_none());
+        cliente.join().unwrap();
+    }
+
+    #[test]
+    fn respuesta_demasiado_grande_se_rechaza() {
+        let respuesta = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}";
+        let limite = respuesta.len() as u64;
+        assert_eq!(leer_respuesta(&mut &respuesta[..], limite).unwrap(), "{}");
+        assert!(
+            leer_respuesta(&mut &respuesta[..], limite - 1)
+                .unwrap_err()
+                .contains("más datos")
+        );
+    }
+
+    #[test]
+    fn rechaza_estados_y_longitudes_raras() {
+        assert!(interpretar_respuesta(b"HTTP/1.1 200 OK\r\n\r\n{}").is_err());
+        assert!(interpretar_respuesta(b"HTTP/1.1 200 OK\r\nContent-Length: -1\r\n\r\n").is_err());
+        assert!(interpretar_respuesta(b"HTTP/1.1 500 ERROR\r\nContent-Length: 2\r\n\r\n{}").is_err());
+        assert!(interpretar_respuesta(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n\xff\xfe").is_err());
     }
 
     /// Prueba de extremo a extremo: agrupada porque el puerto y RUNNING son compartidos.

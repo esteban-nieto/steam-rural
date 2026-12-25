@@ -2,6 +2,9 @@ name: Pruebas de navegador
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: STEAM rural-Sumapaz
@@ -20,6 +23,7 @@ jobs:
             STEAM rural-Sumapaz/package-lock.json
             STEAM rural-Sumapaz/e2e/package-lock.json
       - run: npm ci
+      - run: npm run test:unit
       - run: npm ci
         working-directory: STEAM rural-Sumapaz/e2e
       - run: npx playwright install --with-deps chromium

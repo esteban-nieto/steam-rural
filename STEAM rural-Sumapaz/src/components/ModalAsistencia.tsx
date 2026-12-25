@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { fechaLocal } from '@/lib/fecha'
+import { escaparHtml } from '@/lib/html'
 
 interface ModalAsistenciaProps {
   isOpen: boolean
@@ -22,7 +24,7 @@ interface ModalAsistenciaProps {
 
 export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAsistenciaProps) {
   const [fechaSeleccionada, setFechaSeleccionada] = useState<string>(() => {
-    return new Date().toISOString().split('T')[0]
+    return fechaLocal()
   })
   const [asistenciasMap, setAsistenciasMap] = useState<Record<string, { estado: 'presente' | 'ausente' | 'excusa'; observacion?: string }>>({})
   const [fechasDisponibles, setFechasDisponibles] = useState<string[]>([])
@@ -31,8 +33,8 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
   const [tab, setTab] = useState<'pasar_lista' | 'exportar'>('pasar_lista')
 
   const [modoExportar, setModoExportar] = useState<'dia_actual' | 'rango' | 'todas'>('dia_actual')
-  const [fechaInicioExport, setFechaInicioExport] = useState<string>(() => new Date().toISOString().split('T')[0])
-  const [fechaFinExport, setFechaFinExport] = useState<string>(() => new Date().toISOString().split('T')[0])
+  const [fechaInicioExport, setFechaInicioExport] = useState<string>(() => fechaLocal())
+  const [fechaFinExport, setFechaFinExport] = useState<string>(() => fechaLocal())
 
   useEffect(() => {
     if (!isOpen) return
@@ -157,7 +159,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
       <th style="background-color:#2D5016; color:#ffffff; font-weight:bold; padding:10px; border:1px solid #c2b49d; width:80px; text-align:center;">Curso</th>
     `
     fechasAExportar.forEach((f) => {
-      theadCols += `<th style="background-color:#3B691C; color:#ffffff; font-weight:bold; padding:10px; border:1px solid #c2b49d; width:110px; text-align:center;">${f}</th>`
+      theadCols += `<th style="background-color:#3B691C; color:#ffffff; font-weight:bold; padding:10px; border:1px solid #c2b49d; width:110px; text-align:center;">${escaparHtml(f)}</th>`
     })
     theadCols += `
       <th style="background-color:#A85A1F; color:#ffffff; font-weight:bold; padding:10px; border:1px solid #c2b49d; width:80px; text-align:center;">Total Asistió</th>
@@ -199,8 +201,8 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
       rowsHtml += `
         <tr style="background-color:${bgColorFila};">
           <td style="border:1px solid #c2b49d; text-align:center; padding:8px; font-weight:bold;">${idx + 1}</td>
-          <td style="border:1px solid #c2b49d; padding:8px; font-weight:bold; text-align:left;">${est.nombre}</td>
-          <td style="border:1px solid #c2b49d; text-align:center; padding:8px;">${curso}</td>
+          <td style="border:1px solid #c2b49d; padding:8px; font-weight:bold; text-align:left; mso-number-format:'\\@';">${escaparHtml(est.nombre)}</td>
+          <td style="border:1px solid #c2b49d; text-align:center; padding:8px; mso-number-format:'\\@';">${escaparHtml(curso)}</td>
           ${celdasFechas}
           <td style="border:1px solid #c2b49d; text-align:center; font-weight:bold; color:#2D5016; padding:8px;">${presentes}</td>
           <td style="border:1px solid #c2b49d; text-align:center; font-weight:bold; color:#B42318; padding:8px;">${ausentes}</td>
@@ -217,7 +219,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
           <x:ExcelWorkbook>
             <x:ExcelWorksheets>
               <x:ExcelWorksheet>
-                <x:Name>Asistencia Grupo ${curso}</x:Name>
+                <x:Name>Asistencia Grupo ${escaparHtml(curso)}</x:Name>
                 <x:WorksheetOptions>
                   <x:DisplayGridlines/>
                 </x:WorksheetOptions>
@@ -236,7 +238,7 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
         <table style="margin-bottom:15px;">
           <tr>
             <td colspan="${fechasAExportar.length + 6}" style="font-size:18px; font-weight:bold; color:#2D5016; text-align:center; padding:12px;">
-              REGISTRO DE ASISTENCIA — GRUPO ${curso}
+              REGISTRO DE ASISTENCIA — GRUPO ${escaparHtml(curso)}
             </td>
           </tr>
           <tr>
