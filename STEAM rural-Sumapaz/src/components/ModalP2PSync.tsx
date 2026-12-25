@@ -22,6 +22,7 @@ import { Download, FolderOpen, Save, Upload, Wifi, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { fechaLocal } from '@/lib/fecha'
 
 function resumenImportacion(r: { aplicados: number; conservados: number; eliminados: number }) {
   return `${r.aplicados} registros actualizados, ${r.conservados} más recientes conservados en este equipo y ${r.eliminados} eliminados.`
@@ -121,7 +122,7 @@ export function ModalP2PSync({ isOpen, onClose, onSyncCompletado }: ModalP2PSync
       const url = URL.createObjectURL(new Blob([cifrado], { type: 'application/json' }))
       const downloadAnchor = document.createElement('a')
       downloadAnchor.href = url
-      const fecha = new Date().toISOString().split('T')[0]
+      const fecha = fechaLocal()
       downloadAnchor.setAttribute('download', `respaldo_steam_rural_${fecha}.json`)
       document.body.appendChild(downloadAnchor)
       downloadAnchor.click()

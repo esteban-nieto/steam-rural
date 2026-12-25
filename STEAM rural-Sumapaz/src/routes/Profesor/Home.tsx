@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { fechaLocal, leerFecha } from '@/lib/fecha'
 
 type ActividadLista = { id: string; label: string; pasos: number; esDinamica?: boolean; esPropia?: boolean }
 
@@ -426,7 +427,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
     obs: Record<string, string>
   ) => {
     if (!seleccionado) return
-    const fechaDia = new Date().toISOString().split('T')[0]
+    const fechaDia = fechaLocal()
     const actId = tipo === 'post' ? 'molino-casa-post' : 'molino-casa'
     const evId = generarEvaluacionId(seleccionado.id, fechaDia, actId)
     const evLocal: any = {
@@ -738,7 +739,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
 </body>
 </html>`
 
-      const fechaHoy = new Date().toISOString().split('T')[0]
+      const fechaHoy = fechaLocal()
       const filename = `rubricas_grupo_${curso}_PRE_POST_${fechaHoy}.html`
       descargarArchivoHtml(htmlCompleto, filename)
     } catch (err) {
@@ -873,7 +874,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
       estado: pasoHasta === totalPasos ? 'completado' : pasoHasta > 0 ? 'en_progreso' : 'pendiente',
       pasos_completados: pasosArr, emocion_inicio: emocionInicio || '', emocion_fin: emocionFin || null, fecha: new Date().toISOString(),
     }
-    const fechaDia = new Date().toISOString().split('T')[0]
+    const fechaDia = fechaLocal()
     try {
       await db.open().catch(() => {})
       await guardarProgresoLocal(progreso)
@@ -1183,24 +1184,24 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                     {(() => {
                       const porActividadDia = new Map<string, any>()
                       ;[...historial, ...historialEval].forEach((h: any) => {
-                        const d = new Date(h.fecha || h.created_at)
+                        const d = leerFecha(h.fecha || h.created_at)
                         const fechaKey = d.toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
                         const isEval = !!h.criterios
                         const key = `${fechaKey}|${isEval ? 'eval' : 'prog'}|${h.actividad_id || 'origami-conejo'}`
-                        if (!porActividadDia.has(key) || new Date(h.fecha || h.created_at) > new Date(porActividadDia.get(key).fecha || porActividadDia.get(key).created_at)) {
+                        if (!porActividadDia.has(key) || leerFecha(h.fecha || h.created_at) > leerFecha(porActividadDia.get(key).fecha || porActividadDia.get(key).created_at)) {
                           porActividadDia.set(key, h)
                         }
                       })
                       const porDia = new Map<string, any[]>()
                       Array.from(porActividadDia.values()).forEach((h: any) => {
-                        const k = new Date(h.fecha || h.created_at).toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
+                        const k = leerFecha(h.fecha || h.created_at).toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })
                         if (!porDia.has(k)) porDia.set(k, [])
                         porDia.get(k)!.push(h)
                       })
                       return Array.from(porDia.entries())
                         .sort((a,b) => {
-                          const da = new Date(a[1][0].fecha || a[1][0].created_at).getTime()
-                          const db = new Date(b[1][0].fecha || b[1][0].created_at).getTime()
+                          const da = leerFecha(a[1][0].fecha || a[1][0].created_at).getTime()
+                          const db = leerFecha(b[1][0].fecha || b[1][0].created_at).getTime()
                           return db - da
                         })
                         .map(([fecha, items]: any) => {
@@ -1357,7 +1358,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                   </span>
                 </p>
                 <p className="text-[11px] text-tierra">
-                  {new Date(diaRubrica.fecha || diaRubrica.created_at).toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric'})} · {Object.keys(diaRubrica.criterios||{}).length}/15 ítems evaluados
+                  {leerFecha(diaRubrica.fecha || diaRubrica.created_at).toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric'})} · {Object.keys(diaRubrica.criterios||{}).length}/15 ítems evaluados
                 </p>
               </div>
               <div className="flex gap-2">
@@ -1478,7 +1479,7 @@ export function ProfesorHome({ onCerrarSesion }: { onCerrarSesion?: () => void }
                       tipoRubrica.toUpperCase(),
                       criterios,
                       observaciones,
-                      new Date().toISOString().split('T')[0]
+                      fechaLocal()
                     )
                   }}
                 >

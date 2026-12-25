@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { fechaLocal } from '@/lib/fecha'
 
 interface ModalAsistenciaProps {
   isOpen: boolean
@@ -22,7 +23,7 @@ interface ModalAsistenciaProps {
 
 export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAsistenciaProps) {
   const [fechaSeleccionada, setFechaSeleccionada] = useState<string>(() => {
-    return new Date().toISOString().split('T')[0]
+    return fechaLocal()
   })
   const [asistenciasMap, setAsistenciasMap] = useState<Record<string, { estado: 'presente' | 'ausente' | 'excusa'; observacion?: string }>>({})
   const [fechasDisponibles, setFechasDisponibles] = useState<string[]>([])
@@ -31,8 +32,8 @@ export function ModalAsistencia({ isOpen, onClose, curso, estudiantes }: ModalAs
   const [tab, setTab] = useState<'pasar_lista' | 'exportar'>('pasar_lista')
 
   const [modoExportar, setModoExportar] = useState<'dia_actual' | 'rango' | 'todas'>('dia_actual')
-  const [fechaInicioExport, setFechaInicioExport] = useState<string>(() => new Date().toISOString().split('T')[0])
-  const [fechaFinExport, setFechaFinExport] = useState<string>(() => new Date().toISOString().split('T')[0])
+  const [fechaInicioExport, setFechaInicioExport] = useState<string>(() => fechaLocal())
+  const [fechaFinExport, setFechaFinExport] = useState<string>(() => fechaLocal())
 
   useEffect(() => {
     if (!isOpen) return
